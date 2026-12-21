@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlizzOS Docs — docs.blizzos.me</title>
+  <link rel="icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #14213d;
+      --bg: #e8f6ff;
+      --dot: #bfe6ff;
+      --card: #ffffff;
+      --ice: #d6f1ff;
+      --sky: #38b6ff;
+      --sun: #ffd23f;
+      --mint: #38d996;
+      --mint-soft: #d6fbe9;
+      --coral: #ff5d73;
+      --lavender: #e9dfff;
+      --code-bg: #151926;
+      --code-fg: #cbe9ff;
+      --sidebar-w: 280px;
+      --topbar-h: 66px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 2px, transparent 2px);
+      background-size: 26px 26px;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, .cartoon { font-family: 'Fredoka', 'Nunito', system-ui, sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--topbar-h);
+      background: linear-gradient(90deg, #ffffff 0%, #dcf4ff 100%);
+      border-bottom: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 18px;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 2.5px solid var(--ink);
+      background: var(--sun);
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 2.5px 2.5px 0 var(--ink);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--code-bg);
+      border: 2.5px solid var(--ink);
+      box-shadow: 2.5px 2.5px 0 var(--ink);
+      display: grid;
+      place-items: center;
+    }
+    .brand-logo img { width: 32px; height: 32px; object-fit: contain; }
+    .brand-title { font-family: 'Fredoka', sans-serif; font-size: 21px; font-weight: 700; }
+    .ver-pill {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--sun);
+      border: 2px solid var(--ink);
+    }
+    .top-right { display: flex; align-items: center; gap: 10px; }
+
+    .search-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 13px;
+      border: 2.5px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.1s ease;
+    }
+    .search-trigger:hover { transform: translate(-1px, -1px); }
+    .kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--ice);
+      border: 1.5px solid var(--ink);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 2.5px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn:hover { transform: translate(-1.5px, -1.5px); box-shadow: 4.5px 4.5px 0 var(--ink); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn-sky { background: var(--sky); color: #fff; }
+    .btn-mint { background: var(--mint); color: var(--ink); }
+    .btn-sun { background: var(--sun); color: var(--ink); }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - var(--topbar-h));
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: #f5fbff;
+      border-right: 3px solid var(--ink);
+      padding: 18px 14px 40px;
+      position: sticky;
+      top: var(--topbar-h);
+      height: calc(100vh - var(--topbar-h));
+      overflow-y: auto;
+    }
+    .nav-group { margin-bottom: 12px; }
+    .nav-group-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 13px;
+      border: 2.5px solid var(--ink);
+      background: var(--ice);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 2.5px 2.5px 0 var(--ink);
+    }
+    .nav-group-btn .chev { transition: transform 0.15s ease; }
+    .nav-group.collapsed .chev { transform: rotate(-90deg); }
+    .nav-group.collapsed .nav-items { display: none; }
+    .nav-items {
+      margin-top: 7px;
+      padding-left: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 2px solid transparent;
+      background: transparent;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+    .nav-link:hover {
+      background: #ffffff;
+      border-color: var(--ink);
+    }
+    .nav-link.active {
+      background: var(--sky);
+      color: #ffffff;
+      border-color: var(--ink);
+      box-shadow: 2.5px 2.5px 0 var(--ink);
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 28px 72px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .doc-card {
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 28px 30px;
+    }
+    .crumb {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--sun);
+      border: 2px solid var(--ink);
+      margin-bottom: 10px;
+    }
+    .doc-card h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; }
+    .doc-card .lead { font-size: 15.5px; font-weight: 700; line-height: 1.55; opacity: 0.88; margin: 0 0 22px; }
+    .doc-card h2 {
+      margin: 28px 0 10px;
+      font-size: 22px;
+      padding-bottom: 6px;
+      border-bottom: 2.5px dashed #b4d8f2;
+    }
+    .doc-card h3 { margin: 18px 0 8px; font-size: 17px; }
+    .doc-card p { font-size: 14.5px; font-weight: 700; line-height: 1.6; margin: 0 0 12px; }
+    .doc-card ul { margin: 0 0 14px; padding-left: 20px; }
+    .doc-card li { font-size: 14.5px; font-weight: 700; line-height: 1.6; margin-bottom: 5px; }
+    .doc-card p code, .doc-card li code, .doc-card td code {
+      background: var(--ice);
+      border: 1.5px solid var(--ink);
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Callouts */
+    .callout {
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 3.5px 3.5px 0 var(--ink);
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+    .callout-tip { background: var(--mint-soft); }
+    .callout-info { background: var(--ice); }
+    .callout-warn { background: #fff4c2; }
+    .callout strong { font-family: 'Fredoka', sans-serif; }
+
+    /* Code blocks */
+    .code-wrap {
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+      overflow: hidden;
+      margin: 14px 0 18px;
+      background: var(--code-bg);
+    }
+    .code-head {
+      background: #232a3d;
+      color: #a8d8ff;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2.5px solid var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .copy-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9px;
+      border: 2px solid var(--ink);
+      background: var(--sun);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .code-wrap pre {
+      margin: 0;
+      padding: 14px 16px;
+      color: var(--code-fg);
+      font-size: 13px;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    /* Tables */
+    .tbl-wrap {
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 3.5px 3.5px 0 var(--ink);
+      overflow-x: auto;
+      margin: 14px 0 18px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      background: var(--ice);
+      text-align: left;
+      padding: 10px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      border-bottom: 2.5px solid var(--ink);
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1.5px solid #d5e8f7;
+      font-weight: 700;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Prev/Next */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    /* Search Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 33, 61, 0.55);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 10vh;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(580px, 92vw);
+      background: #fff;
+      border: 3.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 8px 8px 0 var(--ink);
+      overflow: hidden;
+    }
+    .modal input {
+      width: 100%;
+      padding: 16px 18px;
+      border: none;
+      border-bottom: 3px solid var(--ink);
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      outline: none;
+      background: #f5fbff;
+    }
+    .search-results {
+      max-height: 55vh;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sr-item {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 13px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      cursor: pointer;
+    }
+    .sr-item:hover { background: var(--ice); }
+    .sr-cat { font-size: 11px; font-weight: 800; opacity: 0.7; text-transform: uppercase; }
+    .sr-title { font-family: 'Fredoka', sans-serif; font-size: 16px; font-weight: 700; }
+
+    @media (max-width: 860px) {
+      .menu-btn { display: inline-grid; place-items: center; }
+      .top-nav-hide { display: none; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: var(--topbar-h);
+        bottom: 0;
+        z-index: 60;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+        box-shadow: 6px 0 0 var(--ink);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main { padding: 18px 14px 56px; }
+      .doc-card { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-left">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+      <a class="brand" href="#overview" onclick="go('overview')">
+        <div class="brand-logo"><img src="logo.png" alt="BlizzOS" /></div>
+        <span class="brand-title">BlizzOS Docs</span>
+        <span class="ver-pill">v0.2</span>
+      </a>
+    </div>
+    <div class="top-right">
+      <button class="search-trigger" onclick="openSearch()">
+        <span>Search docs...</span>
+        <span class="kbd">Ctrl K</span>
+      </button>
+      <a class="btn btn-sun top-nav-hide" href="https://blizzos.me">Home</a>
+      <a class="btn btn-sky top-nav-hide" href="https://repo.blizzos.me">Repo</a>
+      <a class="btn btn-mint top-nav-hide" href="https://github.com/Rizky088/BlizzOS" target="_blank">GitHub</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <article class="doc-card" id="docContent"></article>
+      <div class="pager" id="pager"></div>
+    </main>
+  </div>
+
+  <!-- Ctrl+K Search Modal -->
+  <div class="modal-backdrop" id="searchModal" onclick="if(event.target===this) closeSearch()">
+    <div class="modal">
+      <input id="searchBox" type="search" placeholder="Search Glacier, zero, frost-ship, gestures, monitors..." oninput="renderSearch()" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      {
+        group: "Getting Started",
+        pages: [
+          {
+            id: "overview",
+            title: "About BlizzOS",
+            keywords: "intro sheng snapdragon 8 gen 2 lfs architecture overview",
+            html: `
+              <span class="crumb">Getting Started</span>
+              <h1>Welcome to BlizzOS Docs</h1>
+              <p class="lead">BlizzOS is a custom Linux From Scratch (LFS) <code>aarch64</code> distribution tuned specifically for the <strong>Xiaomi Pad 6S Pro 12.4&quot; (sheng / SM8550)</strong>.</p>
+              <div class="callout callout-info">
+                <strong>Core Stack:</strong> Linux <code>7.3.6-BlizzOS</code> kernel · <strong>Glacier</strong> Wayland compositor · <strong>zero</strong> custom Rust GPU terminal · <strong>frost 0.2.0</strong> package manager · <strong>DroidLoom</strong> Android container.
+              </div>
+              <h2>Key Directories &amp; Config Files</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>Component</th><th>Config Path</th><th>Notes</th></tr></thead>
+                  <tbody>
+                    <tr><td>Glacier Compositor</td><td><code>~/.config/glacier/glacier.toml</code></td><td>Supports modular <code>modules/*.toml</code></td></tr>
+                    <tr><td>zero Terminal</td><td><code>~/.config/zero/zero.toml</code></td><td>Live hot-reload on save (<code>Ctrl+Shift+R</code>)</td></tr>
+                    <tr><td>frost Repos</td><td><code>/etc/frost/repos.toml</code></td><td>Points to <code>https://repo.blizzos.me/aarch64</code></td></tr>
+                    <tr><td>Power Button</td><td><code>/etc/systemd/logind.conf.d/power-button.conf</code></td><td>Hardware power button behavior</td></tr>
+                    <tr><td>Wi-Fi (iwd)</td><td><code>/var/lib/iwd/*.psk</code></td><td>Managed via <code>iwctl</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: "quickstart",
+            title: "Quick Start & Essential Shortcuts",
+            keywords: "shortcuts keys login greetd start",
+            html: `
+              <span class="crumb">Getting Started</span>
+              <h1>Quick Start &amp; Essential Shortcuts</h1>
+              <p class="lead">The fastest way to navigate BlizzOS on day one using keyboard or tablet touch gestures.</p>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>Shortcut / Gesture</th><th>Action</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>Super + Enter</code></td><td>Open <code>zero</code> terminal</td></tr>
+                    <tr><td><code>Super + D</code></td><td>App launcher (<code>rofi -show drun</code>)</td></tr>
+                    <tr><td><code>Super + Q</code></td><td>Close focused window</td></tr>
+                    <tr><td><code>Super + M</code> / <strong>3-finger swipe up</strong></td><td>Toggle Desktop ↔ Tablet mode</td></tr>
+                    <tr><td><code>Super + R</code></td><td>Hot-reload Glacier config</td></tr>
+                    <tr><td><strong>Swipe up from bottom edge</strong></td><td>Toggle On-Screen Keyboard (<code>wvkbd-mobintl</code>)</td></tr>
+                    <tr><td><strong>Swipe from left / right edge</strong></td><td>Previous / Next workspace</td></tr>
+                    <tr><td><code>Super + Shift + S</code> / <strong>3-finger hold</strong></td><td>Region screenshot</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        group: "Glacier Compositor",
+        pages: [
+          {
+            id: "glacier-config",
+            title: "Config & Modular Overrides",
+            keywords: "glacier.toml include modules vars reload",
+            html: `
+              <span class="crumb">Glacier Compositor</span>
+              <h1>Glacier Configuration &amp; Modules</h1>
+              <p class="lead">Glacier reads <code>~/.config/glacier/glacier.toml</code> and automatically includes every <code>.toml</code> file placed in <code>~/.config/glacier/modules/</code>.</p>
+              <div class="callout callout-tip">
+                <strong>Pro Tip:</strong> Put your personal overrides (keybinds, monitors, themes) in <code>~/.config/glacier/modules/custom.toml</code> so updates to the main <code>glacier.toml</code> never overwrite your setup. Press <code>Super + R</code> to reload live!
+              </div>
+              <div class="code-wrap">
+                <div class="code-head"><span>~/.config/glacier/glacier.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>include = ["modules/*.toml"]
+
+[vars]
+mainMod = "Super"
+terminal = "zero"</pre>
+              </div>
+            `
+          },
+          {
+            id: "glacier-general",
+            title: "General, Layouts & Blur",
+            keywords: "general mode desktop tablet gaps border corner_radius layout dwindle master grid blur opacity decoration",
+            html: `
+              <span class="crumb">Glacier Compositor</span>
+              <h1>General, Layouts &amp; Decoration</h1>
+              <p class="lead">Control tiling layouts, window gaps, rounded corners, colors, opacity, and frosted glass blur.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>[general] &amp; [decoration]</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>[general]
+mode = "desktop"       # "desktop" | "tablet"
+gaps_inner = 8
+gaps_outer = 12
+border_width = 2
+corner_radius = 10
+background = "#11111b"
+active_border = "#89b4fa"
+inactive_border = "#313244"
+layout = "dwindle"     # "dwindle" | "master" | "grid"
+master_ratio = 0.55
+focus_follows_mouse = true
+grab_mods = ["$mainMod"]
+
+[decoration]
+active_opacity = 1.0
+inactive_opacity = 1.0
+
+[decoration.blur]
+enabled = false
+passes = 3
+radius = 6
+tint = "#1e1e2e44"</pre>
+              </div>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>Option</th><th>Values</th><th>Description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>mode</code></td><td><code>desktop</code>, <code>tablet</code></td><td>Switch between tiling desktop &amp; touch-friendly tablet mode (<code>Super+M</code>).</td></tr>
+                    <tr><td><code>layout</code></td><td><code>dwindle</code>, <code>master</code>, <code>grid</code></td><td>Cycle layouts live with <code>Super+Space</code>.</td></tr>
+                    <tr><td><code>decoration.blur</code></td><td><code>enabled</code>, <code>passes</code>, <code>radius</code></td><td>Enable frosted background blur behind transparent windows like <code>zero</code>.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: "glacier-visuals",
+            title: "Wallpaper, Animations & Workspaces",
+            keywords: "wallpaper transition fade wipe wave animations curve spring workspaces persistent",
+            html: `
+              <span class="crumb">Glacier Compositor</span>
+              <h1>Wallpaper, Animations &amp; Workspaces</h1>
+              <p class="lead">Glacier includes a built-in GPU wallpaper engine with 12 transitions and customizable window/workspace animations.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>[wallpaper], [animations] &amp; [workspaces]</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>[wallpaper]
+enabled = false
+path = "/home/rizz/Pictures/wallpaper.png"
+fit = "cover"          # "cover" | "contain" | "stretch"
+transition = "fade"    # none|fade|wipe|grow|wave|outer|curtain|blinds|clock|diamond|slide|zoom
+angle = 135            # 0-360 for directional transitions
+duration_ms = 500
+pause_on_fullscreen = true
+
+[animations]
+enabled = true
+curve = "cubic"        # "cubic" | "easeout" | "spring" | "linear"
+workspace = "slide"    # none|slide|slidevert|fade|slidefade|zoom|zoomfade
+duration_ms = 220
+window_open = "popin"  # none|popin|zoom|fade|slide|slidedown|slideleft|slideright
+window_close = "popin"
+window_move = true
+window_duration_ms = 180
+
+[workspaces]
+count = 10
+switch_mods = ["$mainMod"]
+move_mods = ["$mainMod", "Shift"]
+wrap_around = false
+persistent = [1, 2, 3]</pre>
+              </div>
+            `
+          },
+          {
+            id: "glacier-binds",
+            title: "Keybinds & Actions",
+            keywords: "bind keybinds mods action exec close floating fullscreen game_lock swap resize screenshot",
+            html: `
+              <span class="crumb">Glacier Compositor</span>
+              <h1>Keybinds &amp; Actions</h1>
+              <p class="lead">Bind any key combo (or modifier-less hardware key like <code>XF86AudioRaiseVolume</code>) using <code>[[bind]]</code> blocks.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>[[bind]] syntax</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>[[bind]]
+mods = ["$mainMod"]
+key = "Return"
+action = "exec"
+arg = "$terminal"
+
+# Hardware key (no modifier needed)
+[[bind]]
+mods = []
+key = "XF86AudioRaiseVolume"
+action = "exec"
+arg = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"</pre>
+              </div>
+              <h2>Supported Actions</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>Action</th><th>Arg</th><th>Effect</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>exec</code></td><td>shell command</td><td>Launch any command or app</td></tr>
+                    <tr><td><code>close</code></td><td>—</td><td>Close focused window</td></tr>
+                    <tr><td><code>toggle_floating</code></td><td>—</td><td>Float / tile focused window</td></tr>
+                    <tr><td><code>toggle_fullscreen</code></td><td>—</td><td>Toggle fullscreen</td></tr>
+                    <tr><td><code>game_lock_toggle</code></td><td>—</td><td>Lock gestures/shortcuts for gaming</td></tr>
+                    <tr><td><code>mode_toggle</code></td><td>—</td><td>Switch Desktop ↔ Tablet mode</td></tr>
+                    <tr><td><code>layout</code></td><td><code>next</code></td><td>Cycle <code>dwindle</code> / <code>master</code> / <code>grid</code></td></tr>
+                    <tr><td><code>focus_dir</code> / <code>swap</code></td><td><code>left|right|up|down|master</code></td><td>Focus or swap tiled windows</td></tr>
+                    <tr><td><code>resize_window</code></td><td><code>"40 0"</code> / <code>"-40 0"</code></td><td>Resize floating window or split ratio</td></tr>
+                    <tr><td><code>workspace_prev</code> / <code>workspace_next</code></td><td>—</td><td>Step between workspaces</td></tr>
+                    <tr><td><code>screenshot_full</code> / <code>screenshot_region</code></td><td>—</td><td>Capture full screen or selection</td></tr>
+                    <tr><td><code>reload</code></td><td>—</td><td>Hot-reload Glacier TOML config</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: "glacier-gestures",
+            title: "Tablet Mode & Touch Gestures",
+            keywords: "tablet osk wvkbd edge_gesture touch_gesture fingers swipe",
+            html: `
+              <span class="crumb">Glacier Compositor</span>
+              <h1>Tablet Mode &amp; Touch Gestures</h1>
+              <p class="lead">Built from the ground up for the Xiaomi Pad 6S Pro touchscreen with edge swipes, multi-finger gestures, and automatic OSK support.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>[tablet], [[edge_gesture]] &amp; [[touch_gesture]]</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>[tablet]
+auto_osk = true
+osk_cmd = "wvkbd-mobintl"
+split_ratio = 0.5
+edge_threshold = 40.0
+swipe_distance = 90.0
+
+[[edge_gesture]]
+edge = "bottom"
+direction = "up"
+action = "toggle_osk"
+
+[[edge_gesture]]
+edge = "left"
+direction = "right"
+action = "workspace_prev"
+
+[[edge_gesture]]
+edge = "right"
+direction = "left"
+action = "workspace_next"
+
+[[touch_gesture]]
+fingers = 3
+direction = "up"
+action = "mode_toggle"
+
+[[touch_gesture]]
+fingers = 3
+direction = "down"
+action = "screenshot_full"
+
+[[touch_gesture]]
+fingers = 3
+hold_ms = 450
+action = "screenshot_region"</pre>
+              </div>
+            `
+          },
+          {
+            id: "glacier-monitors",
+            title: "Notifications & Monitors",
+            keywords: "notifications glacier-notify monitor dsi-1 refresh rate 120 144 scale",
+            html: `
+              <span class="crumb">Glacier Compositor</span>
+              <h1>Notifications &amp; Monitors</h1>
+              <p class="lead">Configure Glacier's built-in notification daemon and per-monitor refresh rate &amp; DPI scaling.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>[notifications] &amp; [[monitor]]</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>[notifications]
+enabled = true
+font = "JetBrainsMono Nerd Font"
+title_size = 14.0
+body_size = 13.0
+timeout_ms = 5000
+position = "top-right"  # top-right | top-left | bottom-right | bottom-left
+max_visible = 5
+width = 360
+opacity = 0.92
+background = "#14151e"
+foreground = "#f2effa"
+border = "#6ecffc"
+critical_border = "#f38ba8"
+
+[[monitor]]
+name = "DSI-1"
+mode = "3048x2032@120"  # 30 | 48 | 50 | 60 | 90 | 120 | 144 | "highrr"
+scale = 2.10</pre>
+              </div>
+              <div class="callout callout-tip">
+                <strong>Battery vs Smoothness:</strong> Switch <code>mode</code> to <code>3048x2032@60</code> for longer battery life, or <code>3048x2032@144</code> / <code>highrr</code> for maximum smoothness, then press <code>Super + R</code>!
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        group: "zero Terminal",
+        pages: [
+          {
+            id: "zero-config",
+            title: "Config & Live Hot-Reload",
+            keywords: "zero terminal rust config zero.toml reload font window cursor scrollback shell",
+            html: `
+              <span class="crumb">zero Terminal</span>
+              <h1>zero Terminal Configuration</h1>
+              <p class="lead"><code>zero</code> is BlizzOS's custom GPU-accelerated Rust Wayland terminal. Saving <code>~/.config/zero/zero.toml</code> automatically hot-reloads your settings (or press <code>Ctrl+Shift+R</code>).</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>~/.config/zero/zero.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre># Split overrides into extra files (also supports Kitty .conf files!)
+include = []
+
+[font]
+family = "monospace"
+weight = "regular"      # thin|extralight|light|regular|medium|semibold|bold|extrabold|black (or 100-900)
+bold_weight = "bold"
+size = 15.0
+line_height = 1.0
+bold_is_bright = true
+
+[window]
+opacity = 0.90
+padding_x = 12
+padding_y = 10
+title = "Zero"
+columns = 100
+rows = 30
+
+[cursor]
+style = "block"         # block | beam | underline
+blink = true
+blink_ms = 530
+
+[scrollback]
+lines = 5000
+wheel_lines = 3
+
+[shell]
+program = ""            # empty = use $SHELL (fallback: /usr/bin/bash)
+args = []</pre>
+              </div>
+            `
+          },
+          {
+            id: "zero-themes",
+            title: "Colors & Kitty Themes",
+            keywords: "zero colors theme kitty_theme catppuccin palette",
+            html: `
+              <span class="crumb">zero Terminal</span>
+              <h1>Colors &amp; Kitty Theme Support</h1>
+              <p class="lead"><code>zero</code> natively reads standard <strong>Kitty <code>.conf</code> theme files</strong> via <code>kitty_theme</code> or <code>include</code> — or you can customize all 16 ANSI colors directly.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>[colors] in ~/.config/zero/zero.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>[colors]
+# Point to any Kitty .conf theme file, or leave blank to use the palette below:
+kitty_theme = ""
+background = "#14151e"
+foreground = "#f2effa"
+cursor = "#6ecffc"
+selection_bg = "#3b3747"
+selection_fg = "#f8fafc"
+
+# Normal (0-7)
+color0 = "#232530"
+color1 = "#f38ba8"
+color2 = "#a6e3a1"
+color3 = "#f9e2af"
+color4 = "#6ecffc"
+color5 = "#cba6f7"
+color6 = "#89dceb"
+color7 = "#cdd6f4"
+
+# Bright (8-15)
+color8 = "#585b70"
+color9 = "#f7a1ba"
+color10 = "#b9ecb5"
+color11 = "#fcebc4"
+color12 = "#bce7ff"
+color13 = "#dcc2fa"
+color14 = "#a8e7f2"
+color15 = "#ffffff"</pre>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        group: "Packages (frost & frost-ship)",
+        pages: [
+          {
+            id: "frost-cli",
+            title: "frost Package Manager",
+            keywords: "frost sync get up rm find info list repo.blizzos.me",
+            html: `
+              <span class="crumb">Packages</span>
+              <h1>frost 0.2.0 Package Manager</h1>
+              <p class="lead">Install, upgrade, and remove native ARMv8.2-A Zstd packages from <code>https://repo.blizzos.me/aarch64</code>.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>Common frost commands (BlizzOS tablet)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre># Refresh package index
+sudo frost sync
+
+# Install a package
+sudo frost get antigravity
+
+# Upgrade all installed packages
+sudo frost up
+
+# Search / inspect / remove
+frost find waybar
+frost info antigravity
+frost list
+sudo frost rm btop</pre>
+              </div>
+            `
+          },
+          {
+            id: "frost-ship",
+            title: "frost-ship (Arch & AUR Source Builder)",
+            keywords: "frost-ship aur arch search push no-upload armv8.2-a lto vm",
+            html: `
+              <span class="crumb">Packages</span>
+              <h1>frost-ship — 1-Command Source Compiler</h1>
+              <p class="lead">Run <code>frost-ship</code> on your ARM64 build VM to compile any Arch Official or AUR package <strong>from source</strong> with Snapdragon 8 Gen 2 flags (<code>-O2 -pipe -march=armv8.2-a+crypto+fp16+dotprod+rcpc -flto</code>).</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>frost-ship commands (Build VM)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre># 1. Search both Arch Official + AUR before building
+frost-ship search equibop
+
+# 2. Build from source &amp; publish immediately
+frost-ship btop                 # Arch Official
+frost-ship --aur equibop        # AUR
+
+# 3. Batch build locally, then upload all at once
+frost-ship btop --no-upload
+frost-ship fastfetch --no-upload
+frost-ship push                 # Bulk uploads new/changed pkgs + refreshes repo.blizzos.me</pre>
+              </div>
+              <div class="callout callout-info">
+                <strong>Need manual <code>recipe.toml</code> templates?</strong> Check the full interactive <a href="https://blizzos.me/guide.html" target="_blank">BlizzOS Packaging &amp; Recipe Guide</a>.
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        group: "Hardware & System (sheng)",
+        pages: [
+          {
+            id: "hw-audio-power",
+            title: "Audio, Wi-Fi & 120W Charging",
+            keywords: "pipewire wpctl brightnessctl wifi iwd iwctl mipps charging power button",
+            html: `
+              <span class="crumb">Hardware &amp; System</span>
+              <h1>Audio, Wi-Fi, Power &amp; 120W Charging</h1>
+              <p class="lead">Hardware services and CLI tools pre-configured for the Xiaomi Pad 6S Pro (SM8550).</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>Useful hardware commands</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre># Audio (PipeWire + WirePlumber)
+wpctl status
+wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+
+# Display brightness
+brightnessctl set 50%
+
+# Wi-Fi (iwd)
+iwctl station wlan0 scan
+iwctl station wlan0 get-networks
+iwctl station wlan0 connect "SSID"
+
+# Check Xiaomi MiPPS 120W charger auth service
+systemctl status xiaomi-mipps-auth.service</pre>
+              </div>
+            `
+          },
+          {
+            id: "hw-recovery",
+            title: "Dual-Boot & OrangeFox Recovery",
+            keywords: "dualboot sda30 boot_a boot_b orangefox recovery reboot",
+            html: `
+              <span class="crumb">Hardware &amp; System</span>
+              <h1>Dual-Boot &amp; Recovery</h1>
+              <p class="lead">BlizzOS dual-boots cleanly alongside Android on <code>PARTLABEL=linux</code> (<code>/dev/block/sda30</code>) while keeping OrangeFox recovery intact.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>Reboot into OrangeFox Recovery</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre># From BlizzOS terminal:
+sudo reboot recovery</pre>
+              </div>
+              <div class="callout callout-warn">
+                <strong>Important:</strong> Never flash over the <code>recovery</code> partition — keeping OrangeFox intact guarantees you can always recover or switch boot slots without needing a PC.
+              </div>
+            `
+          }
+        ]
+      }
+    ];
+
+    const FLAT = SECTIONS.flatMap(s => s.pages.map(p => ({ ...p, group: s.group })));
+
+    function buildSidebar() {
+      const sb = document.getElementById("sidebar");
+      sb.innerHTML = SECTIONS.map((sec, idx) => `
+        <div class="nav-group" data-group="${idx}">
+          <button class="nav-group-btn" onclick="this.parentElement.classList.toggle('collapsed')">
+            <span>${sec.group}</span>
+            <span class="chev">▾</span>
+          </button>
+          <div class="nav-items">
+            ${sec.pages.map(p => `<button class="nav-link" data-id="${p.id}" onclick="go('${p.id}')">${p.title}</button>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function go(id) {
+      const idx = FLAT.findIndex(p => p.id === id);
+      const page = FLAT[idx >= 0 ? idx : 0];
+      location.hash = page.id;
+      document.getElementById("docContent").innerHTML = page.html;
+      document.querySelectorAll(".nav-link").forEach(el => el.classList.toggle("active", el.dataset.id === page.id));
+
+      const prev = idx > 0 ? FLAT[idx - 1] : null;
+      const next = idx >= 0 && idx < FLAT.length - 1 ? FLAT[idx + 1] : null;
+      document.getElementById("pager").innerHTML = `
+        <div>${prev ? `<button class="btn" onclick="go('${prev.id}')">← ${prev.title}</button>` : ""}</div>
+        <div>${next ? `<button class="btn btn-sky" onclick="go('${next.id}')">${next.title} →</button>` : ""}</div>
+      `;
+      document.getElementById("sidebar").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function copyCode(btn) {
+      const pre = btn.closest(".code-wrap").querySelector("pre");
+      navigator.clipboard.writeText(pre.textContent).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = old, 1400);
+      });
+    }
+
+    function openSearch() {
+      document.getElementById("searchModal").classList.add("open");
+      const box = document.getElementById("searchBox");
+      box.value = "";
+      renderSearch();
+      setTimeout(() => box.focus(), 30);
+    }
+    function closeSearch() {
+      document.getElementById("searchModal").classList.remove("open");
+    }
+    function renderSearch() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const hits = FLAT.filter(p => !q || `${p.title} ${p.group} ${p.keywords}`.toLowerCase().includes(q));
+      document.getElementById("searchResults").innerHTML = hits.length
+        ? hits.map(p => `
+            <button class="sr-item" onclick="closeSearch(); go('${p.id}')">
+              <div class="sr-cat">${p.group}</div>
+              <div class="sr-title">${p.title}</div>
+            </button>
+          `).join("")
+        : `<div style="padding:18px;text-align:center;font-weight:800;">No matching doc pages found.</div>`;
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openSearch();
+      } else if (e.key === "Escape") {
+        closeSearch();
+      }
+    });
+
+    buildSidebar();
+    go(location.hash.replace("#", "") || "overview");
+  </script>
+</body>
+</html>
