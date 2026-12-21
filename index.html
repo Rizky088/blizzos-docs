@@ -223,6 +223,20 @@
       max-width: 980px;
       margin: 0 auto;
     }
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+      65% { opacity: 1; transform: translateY(-2px) scale(1.005); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes modalPop {
+      0% { opacity: 0; transform: translateY(-12px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-2px) rotate(-3deg); }
+    }
+    .brand:hover .brand-logo { animation: logoFloat 0.6s ease-in-out; }
     .doc-card {
       background: #ffffff;
       border: 3px solid var(--ink);
@@ -231,6 +245,7 @@
       padding: 28px 30px;
       scroll-margin-top: 84px;
     }
+    .doc-card.anim-in { animation: cardPop 0.28s cubic-bezier(0.22, 1.25, 0.36, 1) both; }
     .crumb {
       display: inline-block;
       font-family: 'Fredoka', sans-serif;
@@ -251,17 +266,21 @@
       border-bottom: 2.5px dashed #b4d8f2;
     }
     .doc-card h3 { margin: 18px 0 8px; font-size: 17px; }
-    .doc-card p { font-size: 14.5px; font-weight: 700; line-height: 1.6; margin: 0 0 12px; }
+    .doc-card p { font-size: 14.5px; font-weight: 700; line-height: 1.65; margin: 0 0 12px; }
     .doc-card ul { margin: 0 0 14px; padding-left: 20px; }
-    .doc-card li { font-size: 14.5px; font-weight: 700; line-height: 1.6; margin-bottom: 5px; }
+    .doc-card li { font-size: 14.5px; font-weight: 700; line-height: 1.65; margin-bottom: 6px; }
     .doc-card p code, .doc-card li code, .doc-card td code {
+      display: inline-block;
       background: var(--ice);
       border: 1.5px solid var(--ink);
       border-radius: 7px;
-      padding: 1px 6px;
+      padding: 1px 7px;
+      margin: 2px 1px;
       font-size: 12px;
       font-weight: 700;
+      line-height: 1.35;
       white-space: nowrap;
+      vertical-align: middle;
     }
     .type-badge {
       display: inline-block;
@@ -269,6 +288,7 @@
       font-size: 11.5px;
       font-weight: 700;
       padding: 2px 7px;
+      margin: 2px 0;
       border-radius: 7px;
       background: var(--lavender);
       border: 1.5px solid var(--ink);
@@ -284,7 +304,7 @@
       margin: 16px 0;
       font-size: 14px;
       font-weight: 700;
-      line-height: 1.55;
+      line-height: 1.6;
     }
     .callout-tip { background: var(--mint-soft); }
     .callout-info { background: var(--ice); }
@@ -321,7 +341,10 @@
       background: var(--sun);
       color: var(--ink);
       cursor: pointer;
+      transition: transform 0.1s ease;
     }
+    .copy-btn:hover { transform: scale(1.06); }
+    .copy-btn:active { transform: scale(0.95); }
     .code-wrap pre {
       margin: 0;
       padding: 14px 16px;
@@ -350,12 +373,14 @@
       white-space: nowrap;
     }
     td {
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-bottom: 1.5px solid #d5e8f7;
       font-weight: 700;
       vertical-align: top;
-      line-height: 1.5;
+      line-height: 1.65;
     }
+    tbody tr { transition: background 0.12s ease; }
+    tbody tr:hover { background: #f4fbff; }
     tr:last-child td { border-bottom: none; }
 
     /* Prev/Next */
@@ -385,6 +410,7 @@
       border-radius: 22px;
       box-shadow: 8px 8px 0 var(--ink);
       overflow: hidden;
+      animation: modalPop 0.2s cubic-bezier(0.22, 1.25, 0.36, 1) both;
     }
     .modal input {
       width: 100%;
@@ -558,6 +584,15 @@
               <div class="callout callout-tip">
                 <strong>Pro Tip:</strong> Drop custom overrides in <code>~/.config/glacier/modules/custom.toml</code> and press <code>Super + R</code> to reload live without restarting Glacier.
               </div>
+              <h2>Example</h2>
+              <div class="code-wrap">
+                <div class="code-head"><span>~/.config/glacier/glacier.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>include = ["modules/*.toml"]
+
+[vars]
+mainMod = "Super"
+terminal = "zero"</pre>
+              </div>
             `
           },
           {
@@ -601,6 +636,29 @@
                     <tr><td><code>blur.tint</code></td><td><span class="type-badge">string</span></td><td><code>"#1e1e2e44"</code></td><td>RGBA hex tint overlaid on blurred surfaces.</td></tr>
                   </tbody>
                 </table>
+              </div>
+              <h2>Example</h2>
+              <div class="code-wrap">
+                <div class="code-head"><span>~/.config/glacier/modules/look.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>[general]
+mode = "desktop"
+gaps_inner = 8
+gaps_outer = 12
+border_width = 2
+corner_radius = 12
+active_border = "#89b4fa"
+inactive_border = "#313244"
+layout = "dwindle"
+
+[decoration]
+active_opacity = 1.0
+inactive_opacity = 0.94
+
+[decoration.blur]
+enabled = true
+passes = 3
+radius = 6
+tint = "#1e1e2e44"</pre>
               </div>
             `
           },
@@ -656,6 +714,29 @@
                   </tbody>
                 </table>
               </div>
+              <h2>Example</h2>
+              <div class="code-wrap">
+                <div class="code-head"><span>~/.config/glacier/modules/visuals.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>[wallpaper]
+enabled = true
+path = "/home/rizz/Pictures/wallpaper.png"
+fit = "cover"
+transition = "wave"
+angle = 135
+duration_ms = 500
+
+[animations]
+enabled = true
+curve = "spring"
+workspace = "slide"
+duration_ms = 220
+window_open = "popin"
+window_close = "popin"
+
+[workspaces]
+count = 10
+persistent = [1, 2, 3]</pre>
+              </div>
             `
           },
           {
@@ -701,6 +782,26 @@
                   </tbody>
                 </table>
               </div>
+              <h2>Example</h2>
+              <div class="code-wrap">
+                <div class="code-head"><span>~/.config/glacier/modules/keys.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>[[bind]]
+mods = ["$mainMod"]
+key = "Return"
+action = "exec"
+arg = "$terminal"
+
+[[bind]]
+mods = ["$mainMod", "Shift"]
+key = "s"
+action = "screenshot_region"
+
+[[bind]]
+mods = []
+key = "XF86AudioRaiseVolume"
+action = "exec"
+arg = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"</pre>
+              </div>
             `
           },
           {
@@ -736,6 +837,29 @@
                     <tr><td><code>action</code></td><td><span class="type-badge">string</span></td><td><em>required</em></td><td>Any Glacier action (e.g. <code>"toggle_osk"</code>, <code>"mode_toggle"</code>, <code>"workspace_next"</code>).</td></tr>
                   </tbody>
                 </table>
+              </div>
+              <h2>Example</h2>
+              <div class="code-wrap">
+                <div class="code-head"><span>~/.config/glacier/modules/gestures.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>[tablet]
+auto_osk = true
+osk_cmd = "wvkbd-mobintl"
+split_ratio = 0.5
+
+[[edge_gesture]]
+edge = "bottom"
+direction = "up"
+action = "toggle_osk"
+
+[[touch_gesture]]
+fingers = 3
+direction = "up"
+action = "mode_toggle"
+
+[[touch_gesture]]
+fingers = 3
+hold_ms = 450
+action = "screenshot_region"</pre>
               </div>
             `
           },
@@ -775,6 +899,21 @@
                     <tr><td><code>scale</code></td><td><span class="type-badge">float</span></td><td><code>2.10</code></td><td>Fractional HiDPI scale factor (higher = larger UI elements).</td></tr>
                   </tbody>
                 </table>
+              </div>
+              <h2>Example</h2>
+              <div class="code-wrap">
+                <div class="code-head"><span>~/.config/glacier/modules/display.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>[notifications]
+enabled = true
+position = "top-right"
+timeout_ms = 5000
+opacity = 0.92
+border = "#6ecffc"
+
+[[monitor]]
+name = "DSI-1"
+mode = "3048x2032@120"
+scale = 2.10</pre>
               </div>
             `
           }
@@ -824,6 +963,23 @@
                     <tr><td><code>shell.args</code></td><td><span class="type-badge">array</span></td><td><code>[]</code></td><td>Extra arguments passed to the shell (e.g. <code>["-l"]</code>).</td></tr>
                   </tbody>
                 </table>
+              </div>
+              <h2>Example</h2>
+              <div class="code-wrap">
+                <div class="code-head"><span>~/.config/zero/zero.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>[font]
+family = "JetBrainsMono Nerd Font"
+size = 15.0
+line_height = 1.05
+
+[window]
+opacity = 0.90
+padding_x = 12
+padding_y = 10
+
+[cursor]
+style = "beam"
+blink = true</pre>
               </div>
             `
           },
@@ -895,6 +1051,13 @@ kitty_theme = "/home/rizz/.config/zero/themes/catppuccin-mocha.conf"</pre>
                   </tbody>
                 </table>
               </div>
+              <h2>Example</h2>
+              <div class="code-wrap">
+                <div class="code-head"><span>Installing &amp; updating apps on BlizzOS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>sudo frost sync
+sudo frost add neovim ripgrep fd btop
+sudo frost up</pre>
+              </div>
             `
           },
           {
@@ -921,6 +1084,18 @@ kitty_theme = "/home/rizz/.config/zero/themes/catppuccin-mocha.conf"</pre>
               </div>
               <div class="callout callout-info">
                 <strong>Need manual <code>recipe.toml</code> templates?</strong> See the full interactive <a href="https://blizzos.me/guide.html" target="_blank">BlizzOS Packaging &amp; Recipe Guide</a>.
+              </div>
+              <h2>Example</h2>
+              <div class="code-wrap">
+                <div class="code-head"><span>Building &amp; publishing from your ARM64 VM</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre># Search Arch + AUR first
+frost-ship search equibop
+
+# Compile multiple apps from source &amp; publish together
+frost-ship neovim ripgrep fd btop
+
+# Pure shared-lib mode (no /opt bundling; prints 1 combined lib command at the end)
+frost-ship waybar --no-bundle</pre>
               </div>
             `
           }
@@ -999,7 +1174,11 @@ sudo reboot recovery</pre>
       const idx = FLAT.findIndex(p => p.id === id);
       const page = FLAT[idx >= 0 ? idx : 0];
       history.replaceState(null, "", "#" + page.id);
-      document.getElementById("docContent").innerHTML = page.html;
+      const card = document.getElementById("docContent");
+      card.classList.remove("anim-in");
+      card.innerHTML = page.html;
+      void card.offsetWidth;
+      card.classList.add("anim-in");
       document.querySelectorAll(".nav-link").forEach(el => el.classList.toggle("active", el.dataset.id === page.id));
 
       const prev = idx > 0 ? FLAT[idx - 1] : null;
