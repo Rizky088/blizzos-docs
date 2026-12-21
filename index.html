@@ -10,19 +10,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #14213d;
-      --bg: #e8f6ff;
-      --dot: #bfe6ff;
-      --card: #ffffff;
-      --ice: #d6f1ff;
-      --sky: #38b6ff;
-      --sun: #ffd23f;
-      --mint: #38d996;
-      --mint-soft: #d6fbe9;
-      --coral: #ff5d73;
-      --lavender: #e9dfff;
-      --code-bg: #151926;
-      --code-fg: #cbe9ff;
+      --ink: #11111b;
+      --bg: #1e1e2e;
+      --dot: #313244;
+      --card: #181825;
+      --ice: #313244;
+      --sky: #89b4fa;
+      --sun: #f9e2af;
+      --mint: #a6e3a1;
+      --mint-soft: #20312c;
+      --coral: #f38ba8;
+      --lavender: #cba6f7;
+      --code-bg: #11111b;
+      --code-fg: #89dceb;
+      --text: #cdd6f4;
+      --subtext: #bac2de;
       --sidebar-w: 286px;
       --topbar-h: 66px;
     }
@@ -30,7 +32,7 @@
     body {
       margin: 0;
       font-family: 'Nunito', system-ui, -apple-system, sans-serif;
-      color: var(--ink);
+      color: var(--text);
       background-color: var(--bg);
       background-image: radial-gradient(var(--dot) 2px, transparent 2px);
       background-size: 26px 26px;
@@ -45,7 +47,7 @@
       top: 0;
       z-index: 50;
       height: var(--topbar-h);
-      background: linear-gradient(90deg, #ffffff 0%, #dcf4ff 100%);
+      background: linear-gradient(90deg, #181825 0%, #23253a 100%);
       border-bottom: 3px solid var(--ink);
       display: flex;
       align-items: center;
@@ -54,7 +56,7 @@
       padding: 0 18px;
     }
     .top-left { display: flex; align-items: center; gap: 12px; }
-    .menu-btn {
+    .menu-btn { color: var(--ink); 
       display: none;
       width: 40px;
       height: 40px;
@@ -71,7 +73,7 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--ink);
+      color: var(--text);
     }
     .brand-logo {
       width: 42px;
@@ -85,7 +87,7 @@
     }
     .brand-logo img { width: 32px; height: 32px; object-fit: contain; }
     .brand-title { font-family: 'Fredoka', sans-serif; font-size: 21px; font-weight: 700; }
-    .ver-pill {
+    .ver-pill { color: var(--ink); 
       font-family: 'Fredoka', sans-serif;
       font-size: 11px;
       font-weight: 700;
@@ -103,8 +105,8 @@
       padding: 8px 14px;
       border-radius: 13px;
       border: 2.5px solid var(--ink);
-      background: #fff;
-      color: var(--ink);
+      background: #313244;
+      color: var(--text);
       font-family: 'Nunito', sans-serif;
       font-weight: 800;
       font-size: 13.5px;
@@ -121,6 +123,7 @@
       background: var(--ice);
       border: 1.5px solid var(--ink);
     }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -131,8 +134,8 @@
       padding: 8px 14px;
       border-radius: 12px;
       border: 2.5px solid var(--ink);
-      background: #fff;
-      color: var(--ink);
+      background: #313244;
+      color: var(--text);
       text-decoration: none;
       cursor: pointer;
       box-shadow: 3px 3px 0 var(--ink);
@@ -140,9 +143,9 @@
     }
     .btn:hover { transform: translate(-1.5px, -1.5px); box-shadow: 4.5px 4.5px 0 var(--ink); }
     .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-    .btn-sky { background: var(--sky); color: #fff; }
-    .btn-mint { background: var(--mint); color: var(--ink); }
-    .btn-sun { background: var(--sun); color: var(--ink); }
+    .btn-sky { background: var(--sky); color: var(--ink); }
+    .btn-mint { background: var(--mint); color: var(--text); }
+    .btn-sun { background: var(--sun); color: var(--text); }
 
     /* Layout */
     .layout {
@@ -154,7 +157,7 @@
     .sidebar {
       width: var(--sidebar-w);
       flex-shrink: 0;
-      background: #f5fbff;
+      background: #181825;
       border-right: 3px solid var(--ink);
       padding: 18px 14px 40px;
       position: sticky;
@@ -175,7 +178,7 @@
       font-family: 'Fredoka', sans-serif;
       font-weight: 700;
       font-size: 14.5px;
-      color: var(--ink);
+      color: var(--text);
       cursor: pointer;
       box-shadow: 2.5px 2.5px 0 var(--ink);
     }
@@ -200,18 +203,18 @@
       font-family: 'Nunito', sans-serif;
       font-weight: 800;
       font-size: 13.5px;
-      color: var(--ink);
+      color: var(--text);
       cursor: pointer;
       transition: all 0.1s ease;
     }
     .nav-link:hover {
-      background: #ffffff;
-      border-color: var(--ink);
+      background: #181825;
+      border-color: var(--text);
     }
     .nav-link.active {
       background: var(--sky);
-      color: #ffffff;
-      border-color: var(--ink);
+      color: var(--ink);
+      border-color: var(--text);
       box-shadow: 2.5px 2.5px 0 var(--ink);
     }
 
@@ -238,7 +241,7 @@
     }
     .brand:hover .brand-logo { animation: logoFloat 0.6s ease-in-out; }
     .doc-card {
-      background: #ffffff;
+      background: #181825;
       border: 3px solid var(--ink);
       border-radius: 24px;
       box-shadow: 6px 6px 0 var(--ink);
@@ -246,7 +249,7 @@
       scroll-margin-top: 84px;
     }
     .doc-card.anim-in { animation: cardPop 0.28s cubic-bezier(0.22, 1.25, 0.36, 1) both; }
-    .crumb {
+    .crumb { color: var(--ink); 
       display: inline-block;
       font-family: 'Fredoka', sans-serif;
       font-size: 12px;
@@ -257,19 +260,19 @@
       border: 2px solid var(--ink);
       margin-bottom: 10px;
     }
-    .doc-card h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; }
+    .doc-card h1 { color: #ffffff;  margin: 0 0 10px; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; }
     .doc-card .lead { font-size: 15.5px; font-weight: 700; line-height: 1.55; opacity: 0.88; margin: 0 0 22px; }
-    .doc-card h2 {
+    .doc-card h2 { color: #89b4fa; 
       margin: 28px 0 10px;
       font-size: 22px;
       padding-bottom: 6px;
-      border-bottom: 2.5px dashed #b4d8f2;
+      border-bottom: 2.5px dashed #45475a;
     }
     .doc-card h3 { margin: 18px 0 8px; font-size: 17px; }
     .doc-card p { font-size: 14.5px; font-weight: 700; line-height: 1.65; margin: 0 0 12px; }
     .doc-card ul { margin: 0 0 14px; padding-left: 20px; }
     .doc-card li { font-size: 14.5px; font-weight: 700; line-height: 1.65; margin-bottom: 6px; }
-    .doc-card p code, .doc-card li code, .doc-card td code {
+    .doc-card p code, .doc-card li code, .doc-card td code { color: #89dceb; 
       display: inline-block;
       background: var(--ice);
       border: 1.5px solid var(--ink);
@@ -282,7 +285,7 @@
       white-space: nowrap;
       vertical-align: middle;
     }
-    .type-badge {
+    .type-badge { color: var(--ink); 
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
@@ -308,7 +311,7 @@
     }
     .callout-tip { background: var(--mint-soft); }
     .callout-info { background: var(--ice); }
-    .callout-warn { background: #fff4c2; }
+    .callout-warn { background: #362f23; }
     .callout strong { font-family: 'Fredoka', sans-serif; }
 
     /* Code blocks */
@@ -321,7 +324,7 @@
       background: var(--code-bg);
     }
     .code-head {
-      background: #232a3d;
+      background: #1e1e2e;
       color: #a8d8ff;
       padding: 8px 14px;
       display: flex;
@@ -331,7 +334,7 @@
       font-size: 12px;
       font-weight: 800;
     }
-    .copy-btn {
+    .copy-btn { color: var(--ink); 
       font-family: 'Fredoka', sans-serif;
       font-size: 12px;
       font-weight: 700;
@@ -339,7 +342,7 @@
       border-radius: 9px;
       border: 2px solid var(--ink);
       background: var(--sun);
-      color: var(--ink);
+      color: var(--text);
       cursor: pointer;
       transition: transform 0.1s ease;
     }
@@ -374,13 +377,13 @@
     }
     td {
       padding: 10px 12px;
-      border-bottom: 1.5px solid #d5e8f7;
+      border-bottom: 1.5px solid #313244;
       font-weight: 700;
       vertical-align: top;
       line-height: 1.65;
     }
     tbody tr { transition: background 0.12s ease; }
-    tbody tr:hover { background: #f4fbff; }
+    tbody tr:hover { background: #23253a; }
     tr:last-child td { border-bottom: none; }
 
     /* Prev/Next */
@@ -405,14 +408,14 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       width: min(580px, 92vw);
-      background: #fff;
+      background: #313244;
       border: 3.5px solid var(--ink);
       border-radius: 22px;
       box-shadow: 8px 8px 0 var(--ink);
       overflow: hidden;
       animation: modalPop 0.2s cubic-bezier(0.22, 1.25, 0.36, 1) both;
     }
-    .modal input {
+    .modal input { color: var(--text); 
       width: 100%;
       padding: 16px 18px;
       border: none;
@@ -421,7 +424,7 @@
       font-size: 16px;
       font-weight: 800;
       outline: none;
-      background: #f5fbff;
+      background: #181825;
     }
     .search-results {
       max-height: 55vh;
@@ -431,12 +434,12 @@
       flex-direction: column;
       gap: 6px;
     }
-    .sr-item {
+    .sr-item { color: var(--text); 
       text-align: left;
       padding: 10px 14px;
       border-radius: 13px;
       border: 2px solid var(--ink);
-      background: #fff;
+      background: #313244;
       cursor: pointer;
     }
     .sr-item:hover { background: var(--ice); }
@@ -444,7 +447,7 @@
     .sr-title { font-family: 'Fredoka', sans-serif; font-size: 16px; font-weight: 700; }
 
     @media (max-width: 860px) {
-      .menu-btn { display: inline-grid; place-items: center; }
+      .menu-btn { color: var(--ink);  display: inline-grid; place-items: center; }
       .top-nav-hide { display: none; }
       .sidebar {
         position: fixed;
@@ -474,12 +477,13 @@
     </div>
     <div class="top-right">
       <button class="search-trigger" onclick="openSearch()">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <span>Search docs...</span>
         <span class="kbd">Ctrl K</span>
       </button>
-      <a class="btn btn-sun top-nav-hide" href="https://blizzos.me">Home</a>
-      <a class="btn btn-sky top-nav-hide" href="https://repo.blizzos.me">Repo</a>
-      <a class="btn btn-mint top-nav-hide" href="https://github.com/Rizky088/BlizzOS" target="_blank">GitHub</a>
+      <a class="btn btn-sun top-nav-hide" href="https://blizzos.me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+      <a class="btn btn-sky top-nav-hide" href="https://repo.blizzos.me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Repo</a>
+      <a class="btn btn-mint top-nav-hide" href="https://github.com/Rizky088/BlizzOS" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a>
     </div>
   </header>
 
@@ -1061,41 +1065,60 @@ sudo frost up</pre>
             `
           },
           {
-            id: "frost-ship",
-            title: "frost-ship (Arch & AUR Source Builder)",
-            keywords: "frost-ship aur arch search push no-upload no-bundle armv8.2-a lto vm",
+            id: "frost-build",
+            title: "Build Packages Yourself (frost build)",
+            keywords: "frost build recipe.toml compile diy local package self build no vm",
             html: `
               <span class="crumb">Frost Package Manager</span>
-              <h1>frost-ship — From-Source Arch &amp; AUR Builder</h1>
-              <p class="lead">Run <code>frost-ship</code> on your ARM64 build VM to compile Arch Official or AUR packages <strong>from source</strong> with Snapdragon 8 Gen 2 flags (<code>-O2 -pipe -march=armv8.2-a+crypto+fp16+dotprod+rcpc -flto</code>).</p>
-              <h2>Options &amp; Subcommands</h2>
+              <h1>Building Packages Yourself (No VM Needed)</h1>
+              <p class="lead">Anyone can build native BlizzOS <code>.frost.tar.zst</code> packages directly on BlizzOS (or on any Linux <code>aarch64</code> machine / Docker container) using a simple <code>recipe.toml</code>.</p>
+              <h2>recipe.toml Core Fields</h2>
               <div class="tbl-wrap">
                 <table>
-                  <thead><tr><th>command / flag</th><th>typeof</th><th>description</th></tr></thead>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
                   <tbody>
-                    <tr><td><code>frost-ship search &lt;query&gt;</code></td><td><span class="type-badge">cmd</span></td><td>Search both Arch Official repos &amp; AUR simultaneously (tags <code>[Arch]</code>, <code>[AUR]</code>, <code>[AUR-bin]</code>).</td></tr>
-                    <tr><td><code>frost-ship &lt;pkg1&gt; [pkg2...]</code></td><td><span class="type-badge">cmd</span></td><td>Compile 1 or more Arch Official packages from source, pack <code>.frost.tar.zst</code>, and bulk-upload.</td></tr>
-                    <tr><td><code>--aur</code></td><td><span class="type-badge">flag</span></td><td>Clone source <code>PKGBUILD</code> from AUR instead of Arch Official GitLab.</td></tr>
-                    <tr><td><code>--no-bundle</code></td><td><span class="type-badge">flag</span></td><td>Pack pure <code>/usr</code> packages (no <code>/opt/&lt;pkg&gt;/lib</code> bundling). Automatically writes missing shared lib package owners into <code>deps</code>.</td></tr>
-                    <tr><td><code>--no-upload</code></td><td><span class="type-badge">flag</span></td><td>Stage built packages locally in <code>~/blizzos/repo/</code> without uploading yet.</td></tr>
-                    <tr><td><code>frost-ship push [--all]</code></td><td><span class="type-badge">cmd</span></td><td>Bulk-upload all new/updated packages + <code>index.toml</code> and trigger instant <code>repo.blizzos.me</code> refresh.</td></tr>
+                    <tr><td><code>name</code></td><td><span class="type-badge">string</span></td><td><em>required</em></td><td>Package identifier used by <code>frost add &lt;name&gt;</code>.</td></tr>
+                    <tr><td><code>version</code></td><td><span class="type-badge">string</span></td><td><em>required</em></td><td>Upstream release version (e.g. <code>"1.4.8"</code>).</td></tr>
+                    <tr><td><code>arch</code></td><td><span class="type-badge">string</span></td><td><code>"aarch64"</code></td><td>Target CPU architecture.</td></tr>
+                    <tr><td><code>sources</code></td><td><span class="type-badge">array</span></td><td><code>[]</code></td><td>List of source tarball URLs downloaded into <code>$SRCDIR</code>.</td></tr>
+                    <tr><td><code>sha256</code></td><td><span class="type-badge">array</span></td><td><code>[]</code></td><td>Matching SHA-256 checksums for each URL in <code>sources</code>.</td></tr>
+                    <tr><td><code>deps</code></td><td><span class="type-badge">array</span></td><td><code>[]</code></td><td>Runtime dependency package names installed before this package.</td></tr>
+                    <tr><td><code>no_strip</code></td><td><span class="type-badge">bool</span></td><td><code>false</code></td><td>Set <code>true</code> for prebuilt binaries; leave <code>false</code> to strip debug symbols on source builds.</td></tr>
+                    <tr><td><code>build</code> / <code>package</code></td><td><span class="type-badge">string</span></td><td><code>""</code></td><td>Bash build &amp; staging scripts installing into <code>$PKGDIR</code>.</td></tr>
                   </tbody>
                 </table>
               </div>
-              <div class="callout callout-info">
-                <strong>Need manual <code>recipe.toml</code> templates?</strong> See the full interactive <a href="https://blizzos.me/guide.html" target="_blank">BlizzOS Packaging &amp; Recipe Guide</a>.
-              </div>
-              <h2>Example</h2>
+              <h2>Step-by-Step Example (Build Locally)</h2>
               <div class="code-wrap">
-                <div class="code-head"><span>Building &amp; publishing from your ARM64 VM</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-                <pre># Search Arch + AUR first
-frost-ship search equibop
+                <div class="code-head"><span>~/recipes/btop/recipe.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>name = "btop"
+version = "1.4.8"
+arch = "aarch64"
+description = "Resource monitor in C++"
+sources = ["https://github.com/aristocratos/btop/archive/refs/tags/v1.4.8.tar.gz"]
+sha256 = ["&lt;sha256sum-of-tarball&gt;"]
+deps = []
 
-# Compile multiple apps from source &amp; publish together
-frost-ship neovim ripgrep fd btop
+build = """
+cd "$SRCDIR/btop-1.4.8"
+make -j$(nproc) ADDFLAGS="-O2 -march=armv8.2-a+crypto+fp16+dotprod+rcpc"
+"""
 
-# Pure shared-lib mode (no /opt bundling; prints 1 combined lib command at the end)
-frost-ship waybar --no-bundle</pre>
+package = """
+cd "$SRCDIR/btop-1.4.8"
+make DESTDIR="$PKGDIR" PREFIX=/usr install
+"""</pre>
+              </div>
+              <div class="code-wrap">
+                <div class="code-head"><span>Build &amp; install locally on BlizzOS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre># 1. Compile and pack into ~/repo/btop-1.4.8-aarch64.frost.tar.zst
+frost build ~/recipes/btop --repo ~/repo
+
+# 2. Install your local .frost.tar.zst directly
+sudo frost add ~/repo/btop-1.4.8-aarch64.frost.tar.zst</pre>
+              </div>
+              <div class="callout callout-info">
+                <strong>Want Meson, CMake, Rust, and Autotools templates?</strong> Open the full interactive <a href="https://blizzos.me/guide.html" target="_blank" style="color:var(--sky);">Frost Packaging Guide</a>.
               </div>
             `
           }
