@@ -23,7 +23,7 @@
       --lavender: #e9dfff;
       --code-bg: #151926;
       --code-fg: #cbe9ff;
-      --sidebar-w: 280px;
+      --sidebar-w: 286px;
       --topbar-h: 66px;
     }
     * { box-sizing: border-box; }
@@ -220,7 +220,7 @@
       flex: 1;
       min-width: 0;
       padding: 28px 28px 72px;
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
     }
     .doc-card {
@@ -229,6 +229,7 @@
       border-radius: 24px;
       box-shadow: 6px 6px 0 var(--ink);
       padding: 28px 30px;
+      scroll-margin-top: 84px;
     }
     .crumb {
       display: inline-block;
@@ -258,8 +259,20 @@
       border: 1.5px solid var(--ink);
       border-radius: 7px;
       padding: 1px 6px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
+    }
+    .type-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--lavender);
+      border: 1.5px solid var(--ink);
+      white-space: nowrap;
     }
 
     /* Callouts */
@@ -318,13 +331,13 @@
       overflow-x: auto;
     }
 
-    /* Tables */
+    /* Tables (Waybar-style 4-column reference) */
     .tbl-wrap {
       border: 2.5px solid var(--ink);
       border-radius: 16px;
       box-shadow: 3.5px 3.5px 0 var(--ink);
       overflow-x: auto;
-      margin: 14px 0 18px;
+      margin: 14px 0 20px;
     }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th {
@@ -334,12 +347,14 @@
       font-family: 'Fredoka', sans-serif;
       font-size: 13px;
       border-bottom: 2.5px solid var(--ink);
+      white-space: nowrap;
     }
     td {
       padding: 9px 12px;
       border-bottom: 1.5px solid #d5e8f7;
       font-weight: 700;
       vertical-align: top;
+      line-height: 1.5;
     }
     tr:last-child td { border-bottom: none; }
 
@@ -453,7 +468,7 @@
   <!-- Ctrl+K Search Modal -->
   <div class="modal-backdrop" id="searchModal" onclick="if(event.target===this) closeSearch()">
     <div class="modal">
-      <input id="searchBox" type="search" placeholder="Search Glacier, zero, frost-ship, gestures, monitors..." oninput="renderSearch()" />
+      <input id="searchBox" type="search" placeholder="Search Glacier, Zero, Frost, option names, gestures..." oninput="renderSearch()" />
       <div class="search-results" id="searchResults"></div>
     </div>
   </div>
@@ -472,16 +487,16 @@
               <h1>Welcome to BlizzOS Docs</h1>
               <p class="lead">BlizzOS is a custom Linux From Scratch (LFS) <code>aarch64</code> distribution tuned specifically for the <strong>Xiaomi Pad 6S Pro 12.4&quot; (sheng / SM8550)</strong>.</p>
               <div class="callout callout-info">
-                <strong>Core Stack:</strong> Linux <code>7.3.6-BlizzOS</code> kernel · <strong>Glacier</strong> Wayland compositor · <strong>zero</strong> custom Rust GPU terminal · <strong>frost 0.2.0</strong> package manager · <strong>DroidLoom</strong> Android container.
+                <strong>Core Stack:</strong> Linux <code>7.3.6-BlizzOS</code> kernel · <strong>Glacier</strong> Wayland compositor · <strong>Zero</strong> custom Rust GPU terminal · <strong>Frost 0.2.0</strong> package manager · <strong>DroidLoom</strong> Android container.
               </div>
               <h2>Key Directories &amp; Config Files</h2>
               <div class="tbl-wrap">
                 <table>
                   <thead><tr><th>Component</th><th>Config Path</th><th>Notes</th></tr></thead>
                   <tbody>
-                    <tr><td>Glacier Compositor</td><td><code>~/.config/glacier/glacier.toml</code></td><td>Supports modular <code>modules/*.toml</code></td></tr>
-                    <tr><td>zero Terminal</td><td><code>~/.config/zero/zero.toml</code></td><td>Live hot-reload on save (<code>Ctrl+Shift+R</code>)</td></tr>
-                    <tr><td>frost Repos</td><td><code>/etc/frost/repos.toml</code></td><td>Points to <code>https://repo.blizzos.me/aarch64</code></td></tr>
+                    <tr><td>Glacier Compositor</td><td><code>~/.config/glacier/glacier.toml</code></td><td>Modular overrides via <code>modules/*.toml</code></td></tr>
+                    <tr><td>Zero Terminal</td><td><code>~/.config/zero/zero.toml</code></td><td>Live hot-reload on save or <code>Ctrl+Shift+R</code></td></tr>
+                    <tr><td>Frost Repos</td><td><code>/etc/frost/repos.toml</code></td><td>Points to <code>https://repo.blizzos.me/aarch64</code></td></tr>
                     <tr><td>Power Button</td><td><code>/etc/systemd/logind.conf.d/power-button.conf</code></td><td>Hardware power button behavior</td></tr>
                     <tr><td>Wi-Fi (iwd)</td><td><code>/var/lib/iwd/*.psk</code></td><td>Managed via <code>iwctl</code></td></tr>
                   </tbody>
@@ -496,15 +511,17 @@
             html: `
               <span class="crumb">Getting Started</span>
               <h1>Quick Start &amp; Essential Shortcuts</h1>
-              <p class="lead">The fastest way to navigate BlizzOS on day one using keyboard or tablet touch gestures.</p>
+              <p class="lead">Default Glacier shortcuts and tablet touch gestures out of the box.</p>
               <div class="tbl-wrap">
                 <table>
                   <thead><tr><th>Shortcut / Gesture</th><th>Action</th></tr></thead>
                   <tbody>
-                    <tr><td><code>Super + Enter</code></td><td>Open <code>zero</code> terminal</td></tr>
+                    <tr><td><code>Super + Enter</code></td><td>Open <strong>Zero</strong> terminal (<code>zero</code>)</td></tr>
                     <tr><td><code>Super + D</code></td><td>App launcher (<code>rofi -show drun</code>)</td></tr>
                     <tr><td><code>Super + Q</code></td><td>Close focused window</td></tr>
+                    <tr><td><code>Super + V</code> / <code>Super + F</code></td><td>Toggle floating / Toggle fullscreen</td></tr>
                     <tr><td><code>Super + M</code> / <strong>3-finger swipe up</strong></td><td>Toggle Desktop ↔ Tablet mode</td></tr>
+                    <tr><td><code>Super + Space</code></td><td>Cycle layout (<code>dwindle</code> → <code>master</code> → <code>grid</code>)</td></tr>
                     <tr><td><code>Super + R</code></td><td>Hot-reload Glacier config</td></tr>
                     <tr><td><strong>Swipe up from bottom edge</strong></td><td>Toggle On-Screen Keyboard (<code>wvkbd-mobintl</code>)</td></tr>
                     <tr><td><strong>Swipe from left / right edge</strong></td><td>Previous / Next workspace</td></tr>
@@ -526,17 +543,20 @@
             html: `
               <span class="crumb">Glacier Compositor</span>
               <h1>Glacier Configuration &amp; Modules</h1>
-              <p class="lead">Glacier reads <code>~/.config/glacier/glacier.toml</code> and automatically includes every <code>.toml</code> file placed in <code>~/.config/glacier/modules/</code>.</p>
-              <div class="callout callout-tip">
-                <strong>Pro Tip:</strong> Put your personal overrides (keybinds, monitors, themes) in <code>~/.config/glacier/modules/custom.toml</code> so updates to the main <code>glacier.toml</code> never overwrite your setup. Press <code>Super + R</code> to reload live!
+              <p class="lead">Glacier loads <code>~/.config/glacier/glacier.toml</code> and supports splitting your config into modular drop-in files.</p>
+              <h2>Top-Level Options</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>include</code></td><td><span class="type-badge">array</span></td><td><code>["modules/*.toml"]</code></td><td>Glob patterns of extra TOML files merged on top of <code>glacier.toml</code>.</td></tr>
+                    <tr><td><code>[vars].mainMod</code></td><td><span class="type-badge">string</span></td><td><code>"Super"</code></td><td>Reusable variable referenced as <code>"$mainMod"</code> in keybinds and workspace modifiers.</td></tr>
+                    <tr><td><code>[vars].terminal</code></td><td><span class="type-badge">string</span></td><td><code>"zero"</code></td><td>Default terminal command referenced as <code>"$terminal"</code>.</td></tr>
+                  </tbody>
+                </table>
               </div>
-              <div class="code-wrap">
-                <div class="code-head"><span>~/.config/glacier/glacier.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-                <pre>include = ["modules/*.toml"]
-
-[vars]
-mainMod = "Super"
-terminal = "zero"</pre>
+              <div class="callout callout-tip">
+                <strong>Pro Tip:</strong> Drop custom overrides in <code>~/.config/glacier/modules/custom.toml</code> and press <code>Super + R</code> to reload live without restarting Glacier.
               </div>
             `
           },
@@ -546,41 +566,39 @@ terminal = "zero"</pre>
             keywords: "general mode desktop tablet gaps border corner_radius layout dwindle master grid blur opacity decoration",
             html: `
               <span class="crumb">Glacier Compositor</span>
-              <h1>General, Layouts &amp; Decoration</h1>
-              <p class="lead">Control tiling layouts, window gaps, rounded corners, colors, opacity, and frosted glass blur.</p>
-              <div class="code-wrap">
-                <div class="code-head"><span>[general] &amp; [decoration]</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-                <pre>[general]
-mode = "desktop"       # "desktop" | "tablet"
-gaps_inner = 8
-gaps_outer = 12
-border_width = 2
-corner_radius = 10
-background = "#11111b"
-active_border = "#89b4fa"
-inactive_border = "#313244"
-layout = "dwindle"     # "dwindle" | "master" | "grid"
-master_ratio = 0.55
-focus_follows_mouse = true
-grab_mods = ["$mainMod"]
-
-[decoration]
-active_opacity = 1.0
-inactive_opacity = 1.0
-
-[decoration.blur]
-enabled = false
-passes = 3
-radius = 6
-tint = "#1e1e2e44"</pre>
-              </div>
+              <h1>[general] &amp; [decoration] Reference</h1>
+              <p class="lead">Every option controlling window tiling, gaps, rounded corners, border colors, opacity, and background blur.</p>
+              <h2>[general] Options</h2>
               <div class="tbl-wrap">
                 <table>
-                  <thead><tr><th>Option</th><th>Values</th><th>Description</th></tr></thead>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
                   <tbody>
-                    <tr><td><code>mode</code></td><td><code>desktop</code>, <code>tablet</code></td><td>Switch between tiling desktop &amp; touch-friendly tablet mode (<code>Super+M</code>).</td></tr>
-                    <tr><td><code>layout</code></td><td><code>dwindle</code>, <code>master</code>, <code>grid</code></td><td>Cycle layouts live with <code>Super+Space</code>.</td></tr>
-                    <tr><td><code>decoration.blur</code></td><td><code>enabled</code>, <code>passes</code>, <code>radius</code></td><td>Enable frosted background blur behind transparent windows like <code>zero</code>.</td></tr>
+                    <tr><td><code>mode</code></td><td><span class="type-badge">string</span></td><td><code>"desktop"</code></td><td>Windowing mode: <code>"desktop"</code> (tiling + mouse) or <code>"tablet"</code> (touch-first split/fullscreen). Toggle live with <code>Super+M</code>.</td></tr>
+                    <tr><td><code>gaps_inner</code></td><td><span class="type-badge">integer</span></td><td><code>8</code></td><td>Pixel gap between adjacent tiled windows.</td></tr>
+                    <tr><td><code>gaps_outer</code></td><td><span class="type-badge">integer</span></td><td><code>12</code></td><td>Pixel gap between tiled windows and screen edges.</td></tr>
+                    <tr><td><code>border_width</code></td><td><span class="type-badge">integer</span></td><td><code>2</code></td><td>Thickness of window borders in pixels (set <code>0</code> to hide).</td></tr>
+                    <tr><td><code>corner_radius</code></td><td><span class="type-badge">integer</span></td><td><code>10</code></td><td>Rounded window corner radius in pixels.</td></tr>
+                    <tr><td><code>background</code></td><td><span class="type-badge">string</span></td><td><code>"#11111b"</code></td><td>Solid hex background color shown when wallpaper is disabled.</td></tr>
+                    <tr><td><code>active_border</code></td><td><span class="type-badge">string</span></td><td><code>"#89b4fa"</code></td><td>Hex border color for the currently focused window.</td></tr>
+                    <tr><td><code>inactive_border</code></td><td><span class="type-badge">string</span></td><td><code>"#313244"</code></td><td>Hex border color for unfocused windows.</td></tr>
+                    <tr><td><code>layout</code></td><td><span class="type-badge">string</span></td><td><code>"dwindle"</code></td><td>Tiling algorithm: <code>"dwindle"</code> (binary split), <code>"master"</code> (main + stack), or <code>"grid"</code>.</td></tr>
+                    <tr><td><code>master_ratio</code></td><td><span class="type-badge">float</span></td><td><code>0.55</code></td><td>Fraction of screen width given to the master window in <code>master</code> layout (<code>0.1</code>–<code>0.9</code>).</td></tr>
+                    <tr><td><code>focus_follows_mouse</code></td><td><span class="type-badge">bool</span></td><td><code>true</code></td><td>Automatically focus whichever window the pointer hovers over.</td></tr>
+                    <tr><td><code>grab_mods</code></td><td><span class="type-badge">array</span></td><td><code>["$mainMod"]</code></td><td>Modifier key(s) held while left-dragging to move or right-dragging to resize floating windows.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h2>[decoration] &amp; [decoration.blur] Options</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>active_opacity</code></td><td><span class="type-badge">float</span></td><td><code>1.0</code></td><td>Opacity of the focused window (<code>0.0</code> transparent – <code>1.0</code> opaque).</td></tr>
+                    <tr><td><code>inactive_opacity</code></td><td><span class="type-badge">float</span></td><td><code>1.0</code></td><td>Opacity of unfocused windows (e.g. <code>0.92</code> for subtle dimming).</td></tr>
+                    <tr><td><code>blur.enabled</code></td><td><span class="type-badge">bool</span></td><td><code>false</code></td><td>Enable GPU Kawase blur behind transparent windows like <strong>Zero</strong>.</td></tr>
+                    <tr><td><code>blur.passes</code></td><td><span class="type-badge">integer</span></td><td><code>3</code></td><td>Number of blur passes (higher = smoother blur, slightly more GPU usage).</td></tr>
+                    <tr><td><code>blur.radius</code></td><td><span class="type-badge">integer</span></td><td><code>6</code></td><td>Blur kernel radius in pixels.</td></tr>
+                    <tr><td><code>blur.tint</code></td><td><span class="type-badge">string</span></td><td><code>"#1e1e2e44"</code></td><td>RGBA hex tint overlaid on blurred surfaces.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -592,35 +610,51 @@ tint = "#1e1e2e44"</pre>
             keywords: "wallpaper transition fade wipe wave animations curve spring workspaces persistent",
             html: `
               <span class="crumb">Glacier Compositor</span>
-              <h1>Wallpaper, Animations &amp; Workspaces</h1>
-              <p class="lead">Glacier includes a built-in GPU wallpaper engine with 12 transitions and customizable window/workspace animations.</p>
-              <div class="code-wrap">
-                <div class="code-head"><span>[wallpaper], [animations] &amp; [workspaces]</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-                <pre>[wallpaper]
-enabled = false
-path = "/home/rizz/Pictures/wallpaper.png"
-fit = "cover"          # "cover" | "contain" | "stretch"
-transition = "fade"    # none|fade|wipe|grow|wave|outer|curtain|blinds|clock|diamond|slide|zoom
-angle = 135            # 0-360 for directional transitions
-duration_ms = 500
-pause_on_fullscreen = true
-
-[animations]
-enabled = true
-curve = "cubic"        # "cubic" | "easeout" | "spring" | "linear"
-workspace = "slide"    # none|slide|slidevert|fade|slidefade|zoom|zoomfade
-duration_ms = 220
-window_open = "popin"  # none|popin|zoom|fade|slide|slidedown|slideleft|slideright
-window_close = "popin"
-window_move = true
-window_duration_ms = 180
-
-[workspaces]
-count = 10
-switch_mods = ["$mainMod"]
-move_mods = ["$mainMod", "Shift"]
-wrap_around = false
-persistent = [1, 2, 3]</pre>
+              <h1>[wallpaper], [animations] &amp; [workspaces]</h1>
+              <p class="lead">Complete option reference for Glacier's GPU wallpaper engine, motion curves, and workspace management.</p>
+              <h2>[wallpaper] Options</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>enabled</code></td><td><span class="type-badge">bool</span></td><td><code>false</code></td><td>Enable built-in wallpaper rendering.</td></tr>
+                    <tr><td><code>path</code></td><td><span class="type-badge">string</span></td><td><code>""</code></td><td>Absolute path to an image file (PNG/JPG/WebP).</td></tr>
+                    <tr><td><code>fit</code></td><td><span class="type-badge">string</span></td><td><code>"cover"</code></td><td>Scaling mode: <code>"cover"</code> (crop to fill), <code>"contain"</code> (letterbox), or <code>"stretch"</code>.</td></tr>
+                    <tr><td><code>transition</code></td><td><span class="type-badge">string</span></td><td><code>"fade"</code></td><td>Wallpaper switch shader: <code>none</code>, <code>fade</code>, <code>wipe</code>, <code>grow</code>, <code>wave</code>, <code>outer</code>, <code>curtain</code>, <code>blinds</code>, <code>clock</code>, <code>diamond</code>, <code>slide</code>, <code>zoom</code>.</td></tr>
+                    <tr><td><code>angle</code></td><td><span class="type-badge">integer</span></td><td><code>135</code></td><td>Direction angle in degrees (<code>0</code>–<code>360</code>) for directional transitions like <code>wipe</code>/<code>wave</code>.</td></tr>
+                    <tr><td><code>duration_ms</code></td><td><span class="type-badge">integer</span></td><td><code>500</code></td><td>Wallpaper transition duration in milliseconds.</td></tr>
+                    <tr><td><code>pause_on_fullscreen</code></td><td><span class="type-badge">bool</span></td><td><code>true</code></td><td>Pause wallpaper effects while a fullscreen app or game is active to save power.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h2>[animations] Options</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>enabled</code></td><td><span class="type-badge">bool</span></td><td><code>true</code></td><td>Master toggle for all compositor animations.</td></tr>
+                    <tr><td><code>curve</code></td><td><span class="type-badge">string</span></td><td><code>"cubic"</code></td><td>Easing curve: <code>"cubic"</code>, <code>"easeout"</code>, <code>"spring"</code> (bouncy!), or <code>"linear"</code>.</td></tr>
+                    <tr><td><code>workspace</code></td><td><span class="type-badge">string</span></td><td><code>"slide"</code></td><td>Workspace switch style: <code>none</code>, <code>slide</code>, <code>slidevert</code>, <code>fade</code>, <code>slidefade</code>, <code>zoom</code>, <code>zoomfade</code>.</td></tr>
+                    <tr><td><code>duration_ms</code></td><td><span class="type-badge">integer</span></td><td><code>220</code></td><td>Workspace transition duration in milliseconds.</td></tr>
+                    <tr><td><code>window_open</code></td><td><span class="type-badge">string</span></td><td><code>"popin"</code></td><td>Window open effect: <code>none</code>, <code>popin</code>, <code>zoom</code>, <code>fade</code>, <code>slide</code>, <code>slidedown</code>, <code>slideleft</code>, <code>slideright</code>.</td></tr>
+                    <tr><td><code>window_close</code></td><td><span class="type-badge">string</span></td><td><code>"popin"</code></td><td>Window close effect (same values as <code>window_open</code>).</td></tr>
+                    <tr><td><code>window_move</code></td><td><span class="type-badge">bool</span></td><td><code>true</code></td><td>Smoothly animate tiled windows when swapping or reflowing layouts.</td></tr>
+                    <tr><td><code>window_duration_ms</code></td><td><span class="type-badge">integer</span></td><td><code>180</code></td><td>Duration in ms for window open/close/move animations.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h2>[workspaces] Options</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>count</code></td><td><span class="type-badge">integer</span></td><td><code>10</code></td><td>Total number of numbered workspaces (<code>1</code>–<code>count</code>).</td></tr>
+                    <tr><td><code>switch_mods</code></td><td><span class="type-badge">array</span></td><td><code>["$mainMod"]</code></td><td>Modifiers + number key (<code>1</code>–<code>9</code>,<code>0</code>) to switch workspace.</td></tr>
+                    <tr><td><code>move_mods</code></td><td><span class="type-badge">array</span></td><td><code>["$mainMod", "Shift"]</code></td><td>Modifiers + number key to send focused window to that workspace.</td></tr>
+                    <tr><td><code>wrap_around</code></td><td><span class="type-badge">bool</span></td><td><code>false</code></td><td>Wrap from last workspace back to workspace 1 when stepping.</td></tr>
+                    <tr><td><code>persistent</code></td><td><span class="type-badge">array</span></td><td><code>[1, 2, 3]</code></td><td>Workspace IDs that remain visible in bars even when empty.</td></tr>
+                  </tbody>
+                </table>
               </div>
             `
           },
@@ -630,40 +664,40 @@ persistent = [1, 2, 3]</pre>
             keywords: "bind keybinds mods action exec close floating fullscreen game_lock swap resize screenshot",
             html: `
               <span class="crumb">Glacier Compositor</span>
-              <h1>Keybinds &amp; Actions</h1>
-              <p class="lead">Bind any key combo (or modifier-less hardware key like <code>XF86AudioRaiseVolume</code>) using <code>[[bind]]</code> blocks.</p>
-              <div class="code-wrap">
-                <div class="code-head"><span>[[bind]] syntax</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-                <pre>[[bind]]
-mods = ["$mainMod"]
-key = "Return"
-action = "exec"
-arg = "$terminal"
-
-# Hardware key (no modifier needed)
-[[bind]]
-mods = []
-key = "XF86AudioRaiseVolume"
-action = "exec"
-arg = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"</pre>
+              <h1>[[bind]] Keybinds &amp; Actions</h1>
+              <p class="lead">Each <code>[[bind]]</code> table maps a modifier + keysym combo to a Glacier action.</p>
+              <h2>[[bind]] Fields</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>mods</code></td><td><span class="type-badge">array</span></td><td><code>[]</code></td><td>Modifier keys: <code>"$mainMod"</code>, <code>"Super"</code>, <code>"Shift"</code>, <code>"Ctrl"</code>, <code>"Alt"</code>. Use <code>[]</code> for hardware keys like volume/brightness.</td></tr>
+                    <tr><td><code>key</code></td><td><span class="type-badge">string</span></td><td><em>required</em></td><td>XKB keysym name (e.g. <code>"Return"</code>, <code>"q"</code>, <code>"space"</code>, <code>"Print"</code>, <code>"XF86AudioRaiseVolume"</code>).</td></tr>
+                    <tr><td><code>action</code></td><td><span class="type-badge">string</span></td><td><em>required</em></td><td>Action to execute (see full action table below).</td></tr>
+                    <tr><td><code>arg</code></td><td><span class="type-badge">string</span></td><td><code>""</code></td><td>Optional argument passed to the action (e.g. command for <code>exec</code>, direction for <code>swap</code>).</td></tr>
+                  </tbody>
+                </table>
               </div>
               <h2>Supported Actions</h2>
               <div class="tbl-wrap">
                 <table>
-                  <thead><tr><th>Action</th><th>Arg</th><th>Effect</th></tr></thead>
+                  <thead><tr><th>action</th><th>arg values</th><th>description</th></tr></thead>
                   <tbody>
-                    <tr><td><code>exec</code></td><td>shell command</td><td>Launch any command or app</td></tr>
-                    <tr><td><code>close</code></td><td>—</td><td>Close focused window</td></tr>
-                    <tr><td><code>toggle_floating</code></td><td>—</td><td>Float / tile focused window</td></tr>
-                    <tr><td><code>toggle_fullscreen</code></td><td>—</td><td>Toggle fullscreen</td></tr>
-                    <tr><td><code>game_lock_toggle</code></td><td>—</td><td>Lock gestures/shortcuts for gaming</td></tr>
-                    <tr><td><code>mode_toggle</code></td><td>—</td><td>Switch Desktop ↔ Tablet mode</td></tr>
-                    <tr><td><code>layout</code></td><td><code>next</code></td><td>Cycle <code>dwindle</code> / <code>master</code> / <code>grid</code></td></tr>
-                    <tr><td><code>focus_dir</code> / <code>swap</code></td><td><code>left|right|up|down|master</code></td><td>Focus or swap tiled windows</td></tr>
-                    <tr><td><code>resize_window</code></td><td><code>"40 0"</code> / <code>"-40 0"</code></td><td>Resize floating window or split ratio</td></tr>
-                    <tr><td><code>workspace_prev</code> / <code>workspace_next</code></td><td>—</td><td>Step between workspaces</td></tr>
-                    <tr><td><code>screenshot_full</code> / <code>screenshot_region</code></td><td>—</td><td>Capture full screen or selection</td></tr>
-                    <tr><td><code>reload</code></td><td>—</td><td>Hot-reload Glacier TOML config</td></tr>
+                    <tr><td><code>exec</code></td><td>shell command</td><td>Spawns a command or app (supports <code>$terminal</code> variable).</td></tr>
+                    <tr><td><code>close</code></td><td>—</td><td>Gracefully closes the currently focused window.</td></tr>
+                    <tr><td><code>toggle_floating</code></td><td>—</td><td>Switches focused window between floating and tiled.</td></tr>
+                    <tr><td><code>toggle_fullscreen</code></td><td>—</td><td>Toggles fullscreen mode on the focused window.</td></tr>
+                    <tr><td><code>game_lock_toggle</code></td><td>—</td><td>Locks gestures &amp; compositor shortcuts so games receive all input cleanly.</td></tr>
+                    <tr><td><code>mode_toggle</code></td><td>—</td><td>Toggles between <code>desktop</code> and <code>tablet</code> mode.</td></tr>
+                    <tr><td><code>layout</code></td><td><code>next</code></td><td>Cycles between <code>dwindle</code>, <code>master</code>, and <code>grid</code>.</td></tr>
+                    <tr><td><code>focus_next</code></td><td>—</td><td>Focuses the next window in the workspace stack.</td></tr>
+                    <tr><td><code>focus_dir</code></td><td><code>left|right|up|down</code></td><td>Moves focus to the neighboring window in that direction.</td></tr>
+                    <tr><td><code>swap</code></td><td><code>left|right|up|down|master</code></td><td>Swaps focused tiled window with its neighbor or master slot.</td></tr>
+                    <tr><td><code>resize_window</code></td><td><code>"dx dy"</code> (e.g. <code>"40 0"</code>)</td><td>Resizes floating window or adjusts tablet split ratio.</td></tr>
+                    <tr><td><code>workspace_prev</code> / <code>workspace_next</code></td><td>—</td><td>Steps to the previous or next workspace.</td></tr>
+                    <tr><td><code>screenshot_full</code> / <code>screenshot_region</code></td><td>—</td><td>Captures full screen or interactive region screenshot.</td></tr>
+                    <tr><td><code>toggle_osk</code></td><td>—</td><td>Shows or hides the configured on-screen keyboard.</td></tr>
+                    <tr><td><code>reload</code></td><td>—</td><td>Hot-reloads <code>glacier.toml</code> and all included modules.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -675,46 +709,33 @@ arg = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"</pre>
             keywords: "tablet osk wvkbd edge_gesture touch_gesture fingers swipe",
             html: `
               <span class="crumb">Glacier Compositor</span>
-              <h1>Tablet Mode &amp; Touch Gestures</h1>
-              <p class="lead">Built from the ground up for the Xiaomi Pad 6S Pro touchscreen with edge swipes, multi-finger gestures, and automatic OSK support.</p>
-              <div class="code-wrap">
-                <div class="code-head"><span>[tablet], [[edge_gesture]] &amp; [[touch_gesture]]</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-                <pre>[tablet]
-auto_osk = true
-osk_cmd = "wvkbd-mobintl"
-split_ratio = 0.5
-edge_threshold = 40.0
-swipe_distance = 90.0
-
-[[edge_gesture]]
-edge = "bottom"
-direction = "up"
-action = "toggle_osk"
-
-[[edge_gesture]]
-edge = "left"
-direction = "right"
-action = "workspace_prev"
-
-[[edge_gesture]]
-edge = "right"
-direction = "left"
-action = "workspace_next"
-
-[[touch_gesture]]
-fingers = 3
-direction = "up"
-action = "mode_toggle"
-
-[[touch_gesture]]
-fingers = 3
-direction = "down"
-action = "screenshot_full"
-
-[[touch_gesture]]
-fingers = 3
-hold_ms = 450
-action = "screenshot_region"</pre>
+              <h1>[tablet], [[edge_gesture]] &amp; [[touch_gesture]]</h1>
+              <p class="lead">Native touchscreen configuration for the Xiaomi Pad 6S Pro.</p>
+              <h2>[tablet] Options</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>auto_osk</code></td><td><span class="type-badge">bool</span></td><td><code>true</code></td><td>Automatically open OSK when a text input field gains focus in tablet mode.</td></tr>
+                    <tr><td><code>osk_cmd</code></td><td><span class="type-badge">string</span></td><td><code>"wvkbd-mobintl"</code></td><td>Command used to launch the Wayland on-screen keyboard.</td></tr>
+                    <tr><td><code>split_ratio</code></td><td><span class="type-badge">float</span></td><td><code>0.5</code></td><td>Initial split ratio for side-by-side apps in tablet mode.</td></tr>
+                    <tr><td><code>edge_threshold</code></td><td><span class="type-badge">float</span></td><td><code>40.0</code></td><td>Distance in pixels from screen edge where an edge swipe can begin.</td></tr>
+                    <tr><td><code>swipe_distance</code></td><td><span class="type-badge">float</span></td><td><code>90.0</code></td><td>Minimum drag distance in pixels required to trigger a swipe gesture.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h2>[[edge_gesture]] &amp; [[touch_gesture]] Fields</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>edge</code></td><td><span class="type-badge">string</span></td><td>—</td><td>For <code>[[edge_gesture]]</code>: <code>"top"</code>, <code>"bottom"</code>, <code>"left"</code>, or <code>"right"</code>.</td></tr>
+                    <tr><td><code>fingers</code></td><td><span class="type-badge">integer</span></td><td><code>3</code></td><td>For <code>[[touch_gesture]]</code>: number of simultaneous fingers (e.g. <code>3</code> or <code>4</code>).</td></tr>
+                    <tr><td><code>direction</code></td><td><span class="type-badge">string</span></td><td>—</td><td>Swipe direction: <code>"up"</code>, <code>"down"</code>, <code>"left"</code>, or <code>"right"</code>.</td></tr>
+                    <tr><td><code>hold_ms</code></td><td><span class="type-badge">integer</span></td><td>—</td><td>Use instead of <code>direction</code> for multi-finger press-and-hold (e.g. <code>450</code> ms for region screenshot).</td></tr>
+                    <tr><td><code>action</code></td><td><span class="type-badge">string</span></td><td><em>required</em></td><td>Any Glacier action (e.g. <code>"toggle_osk"</code>, <code>"mode_toggle"</code>, <code>"workspace_next"</code>).</td></tr>
+                  </tbody>
+                </table>
               </div>
             `
           },
@@ -724,81 +745,85 @@ action = "screenshot_region"</pre>
             keywords: "notifications glacier-notify monitor dsi-1 refresh rate 120 144 scale",
             html: `
               <span class="crumb">Glacier Compositor</span>
-              <h1>Notifications &amp; Monitors</h1>
-              <p class="lead">Configure Glacier's built-in notification daemon and per-monitor refresh rate &amp; DPI scaling.</p>
-              <div class="code-wrap">
-                <div class="code-head"><span>[notifications] &amp; [[monitor]]</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-                <pre>[notifications]
-enabled = true
-font = "JetBrainsMono Nerd Font"
-title_size = 14.0
-body_size = 13.0
-timeout_ms = 5000
-position = "top-right"  # top-right | top-left | bottom-right | bottom-left
-max_visible = 5
-width = 360
-opacity = 0.92
-background = "#14151e"
-foreground = "#f2effa"
-border = "#6ecffc"
-critical_border = "#f38ba8"
-
-[[monitor]]
-name = "DSI-1"
-mode = "3048x2032@120"  # 30 | 48 | 50 | 60 | 90 | 120 | 144 | "highrr"
-scale = 2.10</pre>
+              <h1>[notifications] &amp; [[monitor]] Reference</h1>
+              <p class="lead">Built-in notification daemon styling and display refresh-rate / HiDPI scaling configuration.</p>
+              <h2>[notifications] Options</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>enabled</code></td><td><span class="type-badge">bool</span></td><td><code>true</code></td><td>Enable Glacier's built-in notification overlay.</td></tr>
+                    <tr><td><code>font</code></td><td><span class="type-badge">string</span></td><td><code>"JetBrainsMono Nerd Font"</code></td><td>Font family used for notification text.</td></tr>
+                    <tr><td><code>title_size</code> / <code>body_size</code></td><td><span class="type-badge">float</span></td><td><code>14.0</code> / <code>13.0</code></td><td>Font sizes in points for notification title and body.</td></tr>
+                    <tr><td><code>timeout_ms</code></td><td><span class="type-badge">integer</span></td><td><code>5000</code></td><td>Auto-dismiss duration in milliseconds.</td></tr>
+                    <tr><td><code>position</code></td><td><span class="type-badge">string</span></td><td><code>"top-right"</code></td><td>Corner anchor: <code>"top-right"</code>, <code>"top-left"</code>, <code>"bottom-right"</code>, or <code>"bottom-left"</code>.</td></tr>
+                    <tr><td><code>max_visible</code></td><td><span class="type-badge">integer</span></td><td><code>5</code></td><td>Maximum notifications stacked on screen simultaneously.</td></tr>
+                    <tr><td><code>width</code></td><td><span class="type-badge">integer</span></td><td><code>360</code></td><td>Popup width in logical pixels.</td></tr>
+                    <tr><td><code>opacity</code></td><td><span class="type-badge">float</span></td><td><code>0.92</code></td><td>Popup opacity (<code>0.0</code>–<code>1.0</code>).</td></tr>
+                    <tr><td><code>background</code> / <code>foreground</code></td><td><span class="type-badge">string</span></td><td><code>"#14151e"</code> / <code>"#f2effa"</code></td><td>Popup background and text hex colors.</td></tr>
+                    <tr><td><code>border</code> / <code>critical_border</code></td><td><span class="type-badge">string</span></td><td><code>"#6ecffc"</code> / <code>"#f38ba8"</code></td><td>Border hex colors for normal vs critical alerts.</td></tr>
+                  </tbody>
+                </table>
               </div>
-              <div class="callout callout-tip">
-                <strong>Battery vs Smoothness:</strong> Switch <code>mode</code> to <code>3048x2032@60</code> for longer battery life, or <code>3048x2032@144</code> / <code>highrr</code> for maximum smoothness, then press <code>Super + R</code>!
+              <h2>[[monitor]] Options</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>name</code></td><td><span class="type-badge">string</span></td><td><code>"DSI-1"</code></td><td>DRM output name (internal Xiaomi Pad 6S Pro panel is <code>"DSI-1"</code>).</td></tr>
+                    <tr><td><code>mode</code></td><td><span class="type-badge">string</span></td><td><code>"3048x2032@120"</code></td><td>Resolution &amp; refresh rate: <code>30</code>, <code>48</code>, <code>50</code>, <code>60</code>, <code>90</code>, <code>120</code>, <code>144</code> Hz, or <code>"highrr"</code>.</td></tr>
+                    <tr><td><code>scale</code></td><td><span class="type-badge">float</span></td><td><code>2.10</code></td><td>Fractional HiDPI scale factor (higher = larger UI elements).</td></tr>
+                  </tbody>
+                </table>
               </div>
             `
           }
         ]
       },
       {
-        group: "zero Terminal",
+        group: "Zero Terminal",
         pages: [
           {
             id: "zero-config",
-            title: "Config & Live Hot-Reload",
+            title: "Fonts, Window, Cursor & Shell",
             keywords: "zero terminal rust config zero.toml reload font window cursor scrollback shell",
             html: `
-              <span class="crumb">zero Terminal</span>
-              <h1>zero Terminal Configuration</h1>
-              <p class="lead"><code>zero</code> is BlizzOS's custom GPU-accelerated Rust Wayland terminal. Saving <code>~/.config/zero/zero.toml</code> automatically hot-reloads your settings (or press <code>Ctrl+Shift+R</code>).</p>
-              <div class="code-wrap">
-                <div class="code-head"><span>~/.config/zero/zero.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-                <pre># Split overrides into extra files (also supports Kitty .conf files!)
-include = []
-
-[font]
-family = "monospace"
-weight = "regular"      # thin|extralight|light|regular|medium|semibold|bold|extrabold|black (or 100-900)
-bold_weight = "bold"
-size = 15.0
-line_height = 1.0
-bold_is_bright = true
-
-[window]
-opacity = 0.90
-padding_x = 12
-padding_y = 10
-title = "Zero"
-columns = 100
-rows = 30
-
-[cursor]
-style = "block"         # block | beam | underline
-blink = true
-blink_ms = 530
-
-[scrollback]
-lines = 5000
-wheel_lines = 3
-
-[shell]
-program = ""            # empty = use $SHELL (fallback: /usr/bin/bash)
-args = []</pre>
+              <span class="crumb">Zero Terminal</span>
+              <h1>Zero Terminal Configuration Reference</h1>
+              <p class="lead"><strong>Zero</strong> (<code>~/.config/zero/zero.toml</code>) is BlizzOS's custom GPU-accelerated Rust Wayland terminal. Saving the file automatically hot-reloads settings (or press <code>Ctrl+Shift+R</code>).</p>
+              <h2>Top-Level &amp; [font] Options</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>include</code></td><td><span class="type-badge">array</span></td><td><code>[]</code></td><td>Extra <code>.toml</code> override files or Kitty <code>.conf</code> theme files to merge.</td></tr>
+                    <tr><td><code>font.family</code></td><td><span class="type-badge">string</span></td><td><code>"monospace"</code></td><td>Fontconfig family name (e.g. <code>"JetBrainsMono Nerd Font"</code>).</td></tr>
+                    <tr><td><code>font.weight</code></td><td><span class="type-badge">string</span></td><td><code>"regular"</code></td><td><code>thin</code>, <code>extralight</code>, <code>light</code>, <code>regular</code>, <code>medium</code>, <code>semibold</code>, <code>bold</code>, <code>extrabold</code>, <code>black</code>, or numeric <code>100</code>–<code>900</code>.</td></tr>
+                    <tr><td><code>font.bold_weight</code></td><td><span class="type-badge">string</span></td><td><code>"bold"</code></td><td>Weight used for bold ANSI text.</td></tr>
+                    <tr><td><code>font.size</code></td><td><span class="type-badge">float</span></td><td><code>15.0</code></td><td>Font size in points.</td></tr>
+                    <tr><td><code>font.line_height</code></td><td><span class="type-badge">float</span></td><td><code>1.0</code></td><td>Line spacing multiplier (e.g. <code>1.15</code> for airier lines).</td></tr>
+                    <tr><td><code>font.bold_is_bright</code></td><td><span class="type-badge">bool</span></td><td><code>true</code></td><td>Render bold text using bright ANSI colors (8–15).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h2>[window], [cursor], [scrollback] &amp; [shell] Options</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>window.opacity</code></td><td><span class="type-badge">float</span></td><td><code>0.90</code></td><td>Background opacity (<code>0.0</code>–<code>1.0</code>); pairs with Glacier blur.</td></tr>
+                    <tr><td><code>window.padding_x</code> / <code>padding_y</code></td><td><span class="type-badge">integer</span></td><td><code>12</code> / <code>10</code></td><td>Inner horizontal and vertical padding in pixels.</td></tr>
+                    <tr><td><code>window.title</code></td><td><span class="type-badge">string</span></td><td><code>"Zero"</code></td><td>Default window title before the shell sets OSC title.</td></tr>
+                    <tr><td><code>window.columns</code> / <code>rows</code></td><td><span class="type-badge">integer</span></td><td><code>100</code> / <code>30</code></td><td>Initial terminal grid size when launched floating.</td></tr>
+                    <tr><td><code>cursor.style</code></td><td><span class="type-badge">string</span></td><td><code>"block"</code></td><td>Cursor shape: <code>"block"</code>, <code>"beam"</code>, or <code>"underline"</code>.</td></tr>
+                    <tr><td><code>cursor.blink</code></td><td><span class="type-badge">bool</span></td><td><code>true</code></td><td>Enable blinking cursor animation.</td></tr>
+                    <tr><td><code>cursor.blink_ms</code></td><td><span class="type-badge">integer</span></td><td><code>530</code></td><td>Cursor blink interval in milliseconds.</td></tr>
+                    <tr><td><code>scrollback.lines</code></td><td><span class="type-badge">integer</span></td><td><code>5000</code></td><td>Number of lines kept in scrollback history buffer.</td></tr>
+                    <tr><td><code>scrollback.wheel_lines</code></td><td><span class="type-badge">integer</span></td><td><code>3</code></td><td>Lines scrolled per mouse wheel / touch scroll notch.</td></tr>
+                    <tr><td><code>shell.program</code></td><td><span class="type-badge">string</span></td><td><code>""</code></td><td>Custom shell path (empty = uses <code>$SHELL</code>, fallback <code>/usr/bin/bash</code>).</td></tr>
+                    <tr><td><code>shell.args</code></td><td><span class="type-badge">array</span></td><td><code>[]</code></td><td>Extra arguments passed to the shell (e.g. <code>["-l"]</code>).</td></tr>
+                  </tbody>
+                </table>
               </div>
             `
           },
@@ -807,98 +832,95 @@ args = []</pre>
             title: "Colors & Kitty Themes",
             keywords: "zero colors theme kitty_theme catppuccin palette",
             html: `
-              <span class="crumb">zero Terminal</span>
-              <h1>Colors &amp; Kitty Theme Support</h1>
-              <p class="lead"><code>zero</code> natively reads standard <strong>Kitty <code>.conf</code> theme files</strong> via <code>kitty_theme</code> or <code>include</code> — or you can customize all 16 ANSI colors directly.</p>
+              <span class="crumb">Zero Terminal</span>
+              <h1>[colors] &amp; Kitty Theme Support</h1>
+              <p class="lead"><strong>Zero</strong> natively parses Kitty <code>.conf</code> theme files, or you can define every ANSI color directly in <code>zero.toml</code>.</p>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>option</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>kitty_theme</code></td><td><span class="type-badge">string</span></td><td><code>""</code></td><td>Path to any Kitty <code>.conf</code> theme file (overrides inline colors when set).</td></tr>
+                    <tr><td><code>background</code> / <code>foreground</code></td><td><span class="type-badge">string</span></td><td><code>"#14151e"</code> / <code>"#f2effa"</code></td><td>Default terminal background and text hex colors.</td></tr>
+                    <tr><td><code>cursor</code></td><td><span class="type-badge">string</span></td><td><code>"#6ecffc"</code></td><td>Cursor fill color.</td></tr>
+                    <tr><td><code>selection_bg</code> / <code>selection_fg</code></td><td><span class="type-badge">string</span></td><td><code>"#3b3747"</code> / <code>"#f8fafc"</code></td><td>Highlighted text selection colors.</td></tr>
+                    <tr><td><code>color0</code> – <code>color7</code></td><td><span class="type-badge">string</span></td><td>Catppuccin-ice</td><td>Normal ANSI 8-color palette (Black, Red, Green, Yellow, Blue, Magenta, Cyan, White).</td></tr>
+                    <tr><td><code>color8</code> – <code>color15</code></td><td><span class="type-badge">string</span></td><td>Catppuccin-ice</td><td>Bright ANSI 8-color palette.</td></tr>
+                  </tbody>
+                </table>
+              </div>
               <div class="code-wrap">
-                <div class="code-head"><span>[colors] in ~/.config/zero/zero.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <div class="code-head"><span>Example: Using a Kitty theme in ~/.config/zero/zero.toml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
                 <pre>[colors]
-# Point to any Kitty .conf theme file, or leave blank to use the palette below:
-kitty_theme = ""
-background = "#14151e"
-foreground = "#f2effa"
-cursor = "#6ecffc"
-selection_bg = "#3b3747"
-selection_fg = "#f8fafc"
-
-# Normal (0-7)
-color0 = "#232530"
-color1 = "#f38ba8"
-color2 = "#a6e3a1"
-color3 = "#f9e2af"
-color4 = "#6ecffc"
-color5 = "#cba6f7"
-color6 = "#89dceb"
-color7 = "#cdd6f4"
-
-# Bright (8-15)
-color8 = "#585b70"
-color9 = "#f7a1ba"
-color10 = "#b9ecb5"
-color11 = "#fcebc4"
-color12 = "#bce7ff"
-color13 = "#dcc2fa"
-color14 = "#a8e7f2"
-color15 = "#ffffff"</pre>
+kitty_theme = "/home/rizz/.config/zero/themes/catppuccin-mocha.conf"</pre>
               </div>
             `
           }
         ]
       },
       {
-        group: "Packages (frost & frost-ship)",
+        group: "Frost Package Manager",
         pages: [
           {
             id: "frost-cli",
-            title: "frost Package Manager",
-            keywords: "frost sync get up rm find info list repo.blizzos.me",
+            title: "Frost CLI & /etc/frost/repos.toml",
+            keywords: "frost add sync get up rm find info list repo.blizzos.me repos.toml",
             html: `
-              <span class="crumb">Packages</span>
-              <h1>frost 0.2.0 Package Manager</h1>
-              <p class="lead">Install, upgrade, and remove native ARMv8.2-A Zstd packages from <code>https://repo.blizzos.me/aarch64</code>.</p>
-              <div class="code-wrap">
-                <div class="code-head"><span>Common frost commands (BlizzOS tablet)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-                <pre># Refresh package index
-sudo frost sync
-
-# Install a package
-sudo frost get antigravity
-
-# Upgrade all installed packages
-sudo frost up
-
-# Search / inspect / remove
-frost find waybar
-frost info antigravity
-frost list
-sudo frost rm btop</pre>
+              <span class="crumb">Frost Package Manager</span>
+              <h1>Frost 0.2.0 CLI Reference</h1>
+              <p class="lead"><strong>Frost</strong> is BlizzOS's native Rust package manager with automatic dependency prompting and post-install <code>/usr/lib</code> ELF shared-library scanning.</p>
+              <h2>Commands</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>command</th><th>aliases</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>sudo frost sync</code></td><td><code>-Sy</code></td><td>Download latest <code>index.toml</code> from <code>repo.blizzos.me</code>.</td></tr>
+                    <tr><td><code>sudo frost add &lt;pkg...&gt;</code></td><td><code>get</code>, <code>install</code>, <code>-S</code></td><td>Install package(s), prompt for missing library deps, and scan <code>/usr/lib</code> for missing <code>.so</code> files. Pass <code>-y</code> to auto-confirm.</td></tr>
+                    <tr><td><code>sudo frost up</code></td><td><code>upgrade</code>, <code>-Syu</code></td><td>Sync repos and upgrade all installed packages with newer versions.</td></tr>
+                    <tr><td><code>sudo frost rm &lt;pkg&gt;</code></td><td><code>remove</code>, <code>-R</code></td><td>Cleanly remove package files and empty dirs (blocks if another package depends on it unless <code>--force</code>).</td></tr>
+                    <tr><td><code>frost find [query]</code></td><td><code>search</code>, <code>-Ss</code></td><td>Search available packages in synced repos.</td></tr>
+                    <tr><td><code>frost list</code> / <code>frost info &lt;pkg&gt;</code></td><td><code>ls</code>, <code>-Q</code>, <code>-Qi</code></td><td>List installed packages or inspect version, deps, and description.</td></tr>
+                    <tr><td><code>frost owns &lt;path&gt;</code></td><td><code>-Qo</code></td><td>Show which installed Frost package owns a file on disk.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h2>Flags</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>flag</th><th>typeof</th><th>default</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>-y</code> / <code>--yes</code></td><td><span class="type-badge">bool</span></td><td><code>false</code></td><td>Skip interactive dependency confirmation prompts.</td></tr>
+                    <tr><td><code>--force</code></td><td><span class="type-badge">bool</span></td><td><code>false</code></td><td>Override file ownership conflicts or reverse-dependency checks.</td></tr>
+                    <tr><td><code>--root &lt;dir&gt;</code></td><td><span class="type-badge">string</span></td><td><code>"/"</code></td><td>Install or query against an alternate rootfs directory.</td></tr>
+                    <tr><td><code>--repo &lt;dir|url&gt;</code></td><td><span class="type-badge">string</span></td><td><code>repos.toml</code></td><td>Override repository URL or local directory for a single command.</td></tr>
+                  </tbody>
+                </table>
               </div>
             `
           },
           {
             id: "frost-ship",
             title: "frost-ship (Arch & AUR Source Builder)",
-            keywords: "frost-ship aur arch search push no-upload armv8.2-a lto vm",
+            keywords: "frost-ship aur arch search push no-upload no-bundle armv8.2-a lto vm",
             html: `
-              <span class="crumb">Packages</span>
-              <h1>frost-ship — 1-Command Source Compiler</h1>
-              <p class="lead">Run <code>frost-ship</code> on your ARM64 build VM to compile any Arch Official or AUR package <strong>from source</strong> with Snapdragon 8 Gen 2 flags (<code>-O2 -pipe -march=armv8.2-a+crypto+fp16+dotprod+rcpc -flto</code>).</p>
-              <div class="code-wrap">
-                <div class="code-head"><span>frost-ship commands (Build VM)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-                <pre># 1. Search both Arch Official + AUR before building
-frost-ship search equibop
-
-# 2. Build from source &amp; publish immediately
-frost-ship btop                 # Arch Official
-frost-ship --aur equibop        # AUR
-
-# 3. Batch build locally, then upload all at once
-frost-ship btop --no-upload
-frost-ship fastfetch --no-upload
-frost-ship push                 # Bulk uploads new/changed pkgs + refreshes repo.blizzos.me</pre>
+              <span class="crumb">Frost Package Manager</span>
+              <h1>frost-ship — From-Source Arch &amp; AUR Builder</h1>
+              <p class="lead">Run <code>frost-ship</code> on your ARM64 build VM to compile Arch Official or AUR packages <strong>from source</strong> with Snapdragon 8 Gen 2 flags (<code>-O2 -pipe -march=armv8.2-a+crypto+fp16+dotprod+rcpc -flto</code>).</p>
+              <h2>Options &amp; Subcommands</h2>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>command / flag</th><th>typeof</th><th>description</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>frost-ship search &lt;query&gt;</code></td><td><span class="type-badge">cmd</span></td><td>Search both Arch Official repos &amp; AUR simultaneously (tags <code>[Arch]</code>, <code>[AUR]</code>, <code>[AUR-bin]</code>).</td></tr>
+                    <tr><td><code>frost-ship &lt;pkg1&gt; [pkg2...]</code></td><td><span class="type-badge">cmd</span></td><td>Compile 1 or more Arch Official packages from source, pack <code>.frost.tar.zst</code>, and bulk-upload.</td></tr>
+                    <tr><td><code>--aur</code></td><td><span class="type-badge">flag</span></td><td>Clone source <code>PKGBUILD</code> from AUR instead of Arch Official GitLab.</td></tr>
+                    <tr><td><code>--no-bundle</code></td><td><span class="type-badge">flag</span></td><td>Pack pure <code>/usr</code> packages (no <code>/opt/&lt;pkg&gt;/lib</code> bundling). Automatically writes missing shared lib package owners into <code>deps</code>.</td></tr>
+                    <tr><td><code>--no-upload</code></td><td><span class="type-badge">flag</span></td><td>Stage built packages locally in <code>~/blizzos/repo/</code> without uploading yet.</td></tr>
+                    <tr><td><code>frost-ship push [--all]</code></td><td><span class="type-badge">cmd</span></td><td>Bulk-upload all new/updated packages + <code>index.toml</code> and trigger instant <code>repo.blizzos.me</code> refresh.</td></tr>
+                  </tbody>
+                </table>
               </div>
               <div class="callout callout-info">
-                <strong>Need manual <code>recipe.toml</code> templates?</strong> Check the full interactive <a href="https://blizzos.me/guide.html" target="_blank">BlizzOS Packaging &amp; Recipe Guide</a>.
+                <strong>Need manual <code>recipe.toml</code> templates?</strong> See the full interactive <a href="https://blizzos.me/guide.html" target="_blank">BlizzOS Packaging &amp; Recipe Guide</a>.
               </div>
             `
           }
@@ -976,7 +998,7 @@ sudo reboot recovery</pre>
     function go(id) {
       const idx = FLAT.findIndex(p => p.id === id);
       const page = FLAT[idx >= 0 ? idx : 0];
-      location.hash = page.id;
+      history.replaceState(null, "", "#" + page.id);
       document.getElementById("docContent").innerHTML = page.html;
       document.querySelectorAll(".nav-link").forEach(el => el.classList.toggle("active", el.dataset.id === page.id));
 
